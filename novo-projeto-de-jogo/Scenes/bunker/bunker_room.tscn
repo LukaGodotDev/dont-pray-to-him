@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://d362v5vah2i7x"]
+
+[ext_resource type="Script" uid="uid://duacctcc35pjp" path="res://Scenes/bunker/script/bunker_room/bunker_room.gd" id="1_2114o"]
+[ext_resource type="Script" uid="uid://b22a38r7b4v3f" path="res://Scenes/player/scripts/player_camera_3d.gd" id="2_o8fmk"]
+[ext_resource type="Script" uid="uid://b0g66i0kg0o4" path="res://Scenes/bunker/script/walls/walls_controller.gd" id="3_dxvt1"]
+[ext_resource type="Script" uid="uid://bdc3wduaqe52e" path="res://Scenes/bunker/script/bunker_room/bunker_state_machine.gd" id="4_65x8s"]
+[ext_resource type="Script" uid="uid://becsabqfx8ray" path="res://Scenes/bunker/script/bunker_room/bunker_states/room_state.gd" id="5_vunje"]
+[ext_resource type="Script" uid="uid://bl51k5e1bdp1g" path="res://Scenes/bunker/script/bunker_room/bunker_states/wall_state.gd" id="6_51en8"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7iej1"]
+size = Vector3(5.7050858, 0.49853516, 4.744293)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mugx6"]
+albedo_color = Color(0.6156863, 1, 0.6431373, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rsmht"]
+albedo_color = Color(1, 0.67058825, 0.43137255, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t6na"]
+albedo_color = Color(0.627451, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7iej1"]
+albedo_color = Color(1, 1, 0.3882353, 1)
+
+[node name="BunkerRoom" type="Node3D" unique_id=1736341432]
+script = ExtResource("1_2114o")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1271651549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.47602844)
+mesh = SubResource("BoxMesh_7iej1")
+
+[node name="Walls" type="Node3D" parent="." unique_id=801408855]
+
+[node name="RadioWall" type="MeshInstance3D" parent="Walls" unique_id=821164270]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.12984, -3.0905628)
+mesh = SubResource("BoxMesh_7iej1")
+surface_material_override/0 = SubResource("StandardMaterial3D_mugx6")
+
+[node name="MirrorWall" type="MeshInstance3D" parent="Walls" unique_id=809053194]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.12984, 2.1399841)
+mesh = SubResource("BoxMesh_7iej1")
+surface_material_override/0 = SubResource("StandardMaterial3D_rsmht")
+
+[node name="MapWall" type="MeshInstance3D" parent="Walls" unique_id=1205950880]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 2.6023362, 2.12984, -0.47345352)
+mesh = SubResource("BoxMesh_7iej1")
+surface_material_override/0 = SubResource("StandardMaterial3D_7t6na")
+
+[node name="SecurityWall" type="MeshInstance3D" parent="Walls" unique_id=1991798476]
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -2.6085918, 2.12984, -0.47345352)
+mesh = SubResource("BoxMesh_7iej1")
+surface_material_override/0 = SubResource("StandardMaterial3D_7iej1")
+
+[node name="PlayerCamera3D" type="Camera3D" parent="." unique_id=1117717646]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7827525, -0.5525989)
+fov = 75.32762
+script = ExtResource("2_o8fmk")
+
+[node name="WallsController" type="Node" parent="." unique_id=1214204265]
+script = ExtResource("3_dxvt1")
+
+[node name="BunkerStateMachine" type="Node" parent="." unique_id=2002434769 node_paths=PackedStringArray("initial_state")]
+unique_name_in_owner = true
+script = ExtResource("4_65x8s")
+initial_state = NodePath("ROOM")
+
+[node name="ROOM" type="Node" parent="BunkerStateMachine" unique_id=2056316697 node_paths=PackedStringArray("bunker_room")]
+script = ExtResource("5_vunje")
+bunker_room = NodePath("../..")
+
+[node name="WALL" type="Node" parent="BunkerStateMachine" unique_id=1728655563 node_paths=PackedStringArray("bunker_room")]
+script = ExtResource("6_51en8")
+state = 1
+bunker_room = NodePath("../..")
