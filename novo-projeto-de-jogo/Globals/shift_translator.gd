@@ -32,23 +32,21 @@ func _process(delta: float) -> void:
 			#print(state)
 	
 	if both_active:
-		if not esquerdo_apertado or not direito_apertado:
+		both_hold_timer += delta
+		if both_hold_timer >= hold_time:
+			both_held.emit()
 			both_active = false
 			both_hold_timer = 0.0
-		else:
-			both_hold_timer += delta
-			if both_hold_timer >= hold_time:
-				both_held.emit()
-				both_active = false
-				both_hold_timer = 0.0
-				#print("Both held for 1 sec")
+			#print("Both held for 1 sec")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.keycode == KEY_SHIFT):
-		elapsed_verification_time = verification_time
 		return
 	
 	if not event.pressed:
+		if both_active:
+			both_tapped.emit()
+			
 		both_active = false
 		both_hold_timer = 0.0
 		
@@ -74,7 +72,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	
 func verify_shift_state() -> ShiftState:
 	if (esquerdo_apertado_na_janela and direito_apertado_na_janela):
-		both_active = true
 		return ShiftState.BOTH
 	elif esquerdo_apertado_na_janela and not direito_apertado_na_janela:
 		return ShiftState.LEFT
@@ -90,7 +87,11 @@ func match_shift_state() -> void:
 		ShiftState.RIGHT:
 			right_tapped.emit()
 		ShiftState.BOTH:
-			both_tapped.emit()
+			if direito_apertado and esquerdo_apertado:
+				both_active = true
+				both_hold_timer = 0.0
+			else:
+				both_tapped.emit()
 	
 	
 	

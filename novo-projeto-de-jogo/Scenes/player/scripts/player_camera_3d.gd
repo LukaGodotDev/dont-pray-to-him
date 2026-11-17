@@ -1,6 +1,7 @@
 class_name PlayerCamera3D
 extends Camera3D
 
+var home_position: Vector3
 var rotation_tween: Tween
 var is_rotation_tween_running: bool
 var target_y: float = 0.0
@@ -10,10 +11,15 @@ var aproximation_tween: Tween
 var angles_walls: Array = [0.0, 90.0, 180.0, 270.0]
 
 func _ready() -> void:
+	connect_signals()
+	#ShiftTranslator.both_held.connect(on_both_held)
+	
+	home_position = global_position
+
+func connect_signals() -> void:
 	ShiftTranslator.both_tapped.connect(print.bind("Both"))
 	ShiftTranslator.right_tapped.connect(rotate_camera_right)
 	ShiftTranslator.left_tapped.connect(rotate_camera_left)
-	#ShiftTranslator.both_held.connect(on_both_held)
 
 func rotate_camera_right() -> void:
 	if rotation_tween and rotation_tween.is_running():
@@ -89,9 +95,9 @@ func zoom_out() -> void:
 	aproximation_tween = create_tween()
 	
 	#var target_x_or_z := get_target_x_or_z()
-	var target_x_or_z := 0.0
+	var target_x_or_z := home_position
 	
-	aproximation_tween.tween_property(self, "global_position:z", target_x_or_z, 0.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+	aproximation_tween.tween_property(self, "global_position", target_x_or_z, 0.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 	
 	
 	
