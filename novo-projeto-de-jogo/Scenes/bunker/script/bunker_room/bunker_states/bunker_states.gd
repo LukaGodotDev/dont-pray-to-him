@@ -1,7 +1,7 @@
 class_name BunkerState
 extends Node
 
-enum States{ROOM, WALL}
+enum States{ROOM, RADIO, MAP, MIRROR, SECURITY}
 
 signal transition_request(from: BunkerState, to: States)
 
@@ -16,5 +16,18 @@ func Exit() -> void:
 	
 func on_input_unhandled(_event: InputEvent) -> void:
 	pass
+
+func on_both_held() -> void:
+	pass
+	
+func on_both_tapped() -> void:
+	pass
+	
+func on_right_tapped() -> void:
+	pass
+	
+func on_left_tapped() -> void:
+	pass
+	
 
 	

@@ -11,15 +11,15 @@ var aproximation_tween: Tween
 var angles_walls: Array = [0.0, 90.0, 180.0, 270.0]
 
 func _ready() -> void:
-	connect_signals()
+	#connect_signals()
 	#ShiftTranslator.both_held.connect(on_both_held)
-	
 	home_position = global_position
 
 func connect_signals() -> void:
-	ShiftTranslator.both_tapped.connect(print.bind("Both"))
-	ShiftTranslator.right_tapped.connect(rotate_camera_right)
-	ShiftTranslator.left_tapped.connect(rotate_camera_left)
+	#ShiftTranslator.both_tapped.connect(print.bind("Both"))
+	#ShiftTranslator.right_tapped.connect(rotate_camera_right)
+	#ShiftTranslator.left_tapped.connect(rotate_camera_left)
+	pass
 
 func rotate_camera_right() -> void:
 	if rotation_tween and rotation_tween.is_running():
@@ -71,7 +71,7 @@ func get_target_y(direction: int) -> float:
 	
 	return target_angle
 	
-func zoom_in() -> void:
+func zoom_in(current_wall: BunkerState.States) -> void:
 	if is_rotation_tween_running:
 		return
 	
@@ -80,10 +80,10 @@ func zoom_in() -> void:
 	
 	aproximation_tween = create_tween()
 	
-	#var target_x_or_z := get_target_x_or_z()
-	var target_x_or_z := -1.0
+	var target_x_or_z := get_target_x_or_z(current_wall)
+	#print(target_x_or_z)
 	
-	aproximation_tween.tween_property(self, "global_position:z", target_x_or_z, 0.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+	aproximation_tween.tween_property(self, "global_position", target_x_or_z, 0.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 
 func zoom_out() -> void:
 	if is_rotation_tween_running:
@@ -98,6 +98,20 @@ func zoom_out() -> void:
 	var target_x_or_z := home_position
 	
 	aproximation_tween.tween_property(self, "global_position", target_x_or_z, 0.6).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+	
+func get_target_x_or_z(current_wall: BunkerState.States) -> Vector3:
+	match current_wall:
+		BunkerState.States.RADIO:
+			return Vector3(home_position.x,home_position.y, home_position.z - 0.4)
+		BunkerState.States.MAP:
+			return Vector3(home_position.x + 0.4, home_position.y, home_position.z)
+		BunkerState.States.SECURITY:
+			return Vector3(home_position.x - 0.4, home_position.y, home_position.z)
+		BunkerState.States.MIRROR:
+			return Vector3(home_position.x, home_position.y, home_position.z + 0.4)
+	
+	return home_position
+	
 	
 	
 	

@@ -15,6 +15,30 @@ func init() -> void:
 	if initial_state:
 		initial_state.Enter()
 		current_state = initial_state
+	
+	connect_signals()
+
+func connect_signals() -> void:
+	ShiftTranslator.both_tapped.connect(on_both_tapped)
+	ShiftTranslator.right_tapped.connect(on_right_tapped)
+	ShiftTranslator.left_tapped.connect(on_left_tapped)
+	ShiftTranslator.both_held.connect(on_both_held)
+
+func on_both_held() -> void:
+	if current_state:
+		current_state.on_both_held()
+
+func on_both_tapped() -> void:
+	if current_state:
+		current_state.on_both_tapped()
+
+func on_right_tapped() -> void:
+	if current_state:
+		current_state.on_right_tapped()
+
+func on_left_tapped() -> void:
+	if current_state:
+		current_state.on_left_tapped()
 
 func on_input_unhandled(event: InputEvent) -> void:
 	if current_state:
