@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="InquiryData" format=3 uid="uid://c4r747k508r46"]
+
+[ext_resource type="Script" uid="uid://b5aut7mofbbh8" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_swkpa"]
+[ext_resource type="Resource" uid="uid://ytqqbtahmhy2" path="res://Resources/Dialogues/Clue_Data/Clues/pista_a3_teste.tres" id="1_yrgtg"]
+[ext_resource type="Script" uid="uid://bijpwhqrxe7h8" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_i07gl"]
+
+[sub_resource type="Resource" id="Resource_yu7wg"]
+script = ExtResource("1_swkpa")
+text = "Não faço ideia"
+metadata/_custom_type_script = "uid://b5aut7mofbbh8"
+
+[sub_resource type="Resource" id="Resource_yrgtg"]
+script = ExtResource("1_swkpa")
+speaker = 1
+text = "Você disse A3?"
+metadata/_custom_type_script = "uid://b5aut7mofbbh8"
+
+[sub_resource type="Resource" id="Resource_e446j"]
+script = ExtResource("1_swkpa")
+text = "SIM, ISSO"
+metadata/_custom_type_script = "uid://b5aut7mofbbh8"
+
+[resource]
+script = ExtResource("2_i07gl")
+clue = ExtResource("1_yrgtg")
+question = SubResource("Resource_yrgtg")
+response = Array[ExtResource("1_swkpa")]([SubResource("Resource_e446j")])
+fallback_response = Array[ExtResource("1_swkpa")]([SubResource("Resource_yu7wg")])
+metadata/_custom_type_script = "uid://bijpwhqrxe7h8"

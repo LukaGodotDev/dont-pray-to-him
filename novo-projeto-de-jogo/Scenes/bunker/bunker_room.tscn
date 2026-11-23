@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://c70mr4xpwb4tf" path="res://Scenes/bunker/script/bunker_room/bunker_states/security_state.gd" id="8_gl36i"]
 [ext_resource type="Script" uid="uid://b0o5fagkm4nf" path="res://Scenes/bunker/script/bunker_room/bunker_states/mirror_state.gd" id="9_3p7uh"]
 [ext_resource type="Script" uid="uid://q676ga6rdj0d" path="res://Scenes/bunker/script/dialogues/dialogue_player.gd" id="10_3p7uh"]
+[ext_resource type="PackedScene" uid="uid://c1821216pvsrd" path="res://Scenes/bunker/subtitles/legendas_layer.tscn" id="11_37olt"]
+[ext_resource type="Script" uid="uid://b6vtq47b605t7" path="res://Scenes/bunker/microphone.gd" id="11_yu7wg"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7iej1"]
 size = Vector3(5.7050858, 0.49853516, 4.744293)
@@ -95,3 +97,14 @@ bunker_room = NodePath("../..")
 [node name="DialoguePlayer" type="Node" parent="." unique_id=1606017893]
 unique_name_in_owner = true
 script = ExtResource("10_3p7uh")
+
+[node name="Microphone" type="Node" parent="." unique_id=716472157 node_paths=PackedStringArray("dialogue_player")]
+unique_name_in_owner = true
+script = ExtResource("11_yu7wg")
+dialogue_player = NodePath("../DialoguePlayer")
+
+[node name="SubtitlesLayer" type="CanvasLayer" parent="." unique_id=2053706159]
+unique_name_in_owner = true
+
+[node name="LegendasLayer" parent="SubtitlesLayer" unique_id=590150768 instance=ExtResource("11_37olt")]
+visible = false

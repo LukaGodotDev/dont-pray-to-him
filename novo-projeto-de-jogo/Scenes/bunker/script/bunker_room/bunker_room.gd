@@ -13,7 +13,7 @@ func _ready() -> void:
 	bunker_machine_state.init()
 	#connect_all_signals()
 	dialogue_player.line_started.connect(print)
-	dialogue_player.clue_found.connect(print)
+	dialogue_player.clue_found.connect(Notebook.add_clue)
 	dialogue_player.dialogue_finished.connect(print.bind("Dialogue finished"))
 	dialogue_player.dialogue_finished.connect(func(): print(dialogue_player.current_dialogue_data))
 

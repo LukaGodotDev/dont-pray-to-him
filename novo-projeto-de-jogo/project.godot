@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 ShiftTranslator="*uid://brfgj71sw48vd"
+Notebook="*uid://cil00quswsojp"
 
 [display]
 

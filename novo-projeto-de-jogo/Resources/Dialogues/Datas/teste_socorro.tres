@@ -4,6 +4,12 @@
 [ext_resource type="Script" uid="uid://icrw6m0bjab0" path="res://Resources/Dialogues/dialogue_data.gd" id="2_1n2ss"]
 [ext_resource type="Script" uid="uid://bijpwhqrxe7h8" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_kre56"]
 [ext_resource type="Resource" uid="uid://ytqqbtahmhy2" path="res://Resources/Dialogues/Clue_Data/Clues/pista_a3_teste.tres" id="3_b1ur8"]
+[ext_resource type="Resource" uid="uid://c4r747k508r46" path="res://Resources/Dialogues/InquiryData/Inquiries/teste_inquiry_a3.tres" id="3_engdf"]
+
+[sub_resource type="Resource" id="Resource_yu7wg"]
+script = ExtResource("1_1wnvb")
+text = "Não há nada sobre isso para falar"
+metadata/_custom_type_script = "uid://b5aut7mofbbh8"
 
 [sub_resource type="Resource" id="Resource_kre56"]
 script = ExtResource("1_1wnvb")
@@ -30,4 +36,6 @@ frequency = Array[float]([93.1, 94.1])
 start_hour = 1.0
 end_hour = 1.5
 lines = Array[ExtResource("1_1wnvb")]([SubResource("Resource_kre56"), SubResource("Resource_b1ur8"), SubResource("Resource_engdf")])
+inquiries = Array[ExtResource("2_kre56")]([ExtResource("3_engdf")])
+fallback_response = Array[ExtResource("1_1wnvb")]([SubResource("Resource_yu7wg")])
 metadata/_custom_type_script = "uid://icrw6m0bjab0"
