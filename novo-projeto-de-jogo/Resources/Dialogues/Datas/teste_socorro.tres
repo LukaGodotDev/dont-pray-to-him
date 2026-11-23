@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://d4dcvjcpmfop2"]
+
+[ext_resource type="Script" uid="uid://b5aut7mofbbh8" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_1wnvb"]
+[ext_resource type="Script" uid="uid://icrw6m0bjab0" path="res://Resources/Dialogues/dialogue_data.gd" id="2_1n2ss"]
+[ext_resource type="Script" uid="uid://bijpwhqrxe7h8" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_kre56"]
+[ext_resource type="Resource" uid="uid://ytqqbtahmhy2" path="res://Resources/Dialogues/Clue_Data/Clues/pista_a3_teste.tres" id="3_b1ur8"]
+
+[sub_resource type="Resource" id="Resource_kre56"]
+script = ExtResource("1_1wnvb")
+text = "AJUDA, POR FAVOR ENVIEM AJUDA"
+duration = 3.0
+metadata/_custom_type_script = "uid://b5aut7mofbbh8"
+
+[sub_resource type="Resource" id="Resource_b1ur8"]
+script = ExtResource("1_1wnvb")
+text = "ESTAMOS NAS COORDENADAS A2 E A3, MEU FILHO PRECISA DE ATENDIMENTO RAPIDO, ELE ESTA NA A3 E EU NA A2, MAS MANDE O COMBOIO PARA A A3 POR FAVOR"
+duration = 3.0
+clue = ExtResource("3_b1ur8")
+metadata/_custom_type_script = "uid://b5aut7mofbbh8"
+
+[sub_resource type="Resource" id="Resource_engdf"]
+script = ExtResource("1_1wnvb")
+text = "POR TUDO QUE É MAIS SAGRADO, EM NOME DELE, SALVE MEU FILHO"
+duration = 3.0
+metadata/_custom_type_script = "uid://b5aut7mofbbh8"
+
+[resource]
+script = ExtResource("2_1n2ss")
+frequency = Array[float]([93.1, 94.1])
+start_hour = 1.0
+end_hour = 1.5
+lines = Array[ExtResource("1_1wnvb")]([SubResource("Resource_kre56"), SubResource("Resource_b1ur8"), SubResource("Resource_engdf")])
+metadata/_custom_type_script = "uid://icrw6m0bjab0"

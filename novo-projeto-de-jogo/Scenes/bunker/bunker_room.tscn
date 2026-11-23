@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cnsvwga8q2rpp" path="res://Scenes/bunker/script/bunker_room/bunker_states/map.gd" id="7_m4ssg"]
 [ext_resource type="Script" uid="uid://c70mr4xpwb4tf" path="res://Scenes/bunker/script/bunker_room/bunker_states/security_state.gd" id="8_gl36i"]
 [ext_resource type="Script" uid="uid://b0o5fagkm4nf" path="res://Scenes/bunker/script/bunker_room/bunker_states/mirror_state.gd" id="9_3p7uh"]
+[ext_resource type="Script" uid="uid://q676ga6rdj0d" path="res://Scenes/bunker/script/dialogues/dialogue_player.gd" id="10_3p7uh"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_7iej1"]
 size = Vector3(5.7050858, 0.49853516, 4.744293)
@@ -83,10 +84,14 @@ bunker_room = NodePath("../..")
 
 [node name="SECURITY" type="Node" parent="BunkerStateMachine" unique_id=768534416 node_paths=PackedStringArray("bunker_room")]
 script = ExtResource("8_gl36i")
-state = 3
+state = 4
 bunker_room = NodePath("../..")
 
 [node name="MIRROR" type="Node" parent="BunkerStateMachine" unique_id=1703587453 node_paths=PackedStringArray("bunker_room")]
 script = ExtResource("9_3p7uh")
-state = 4
+state = 3
 bunker_room = NodePath("../..")
+
+[node name="DialoguePlayer" type="Node" parent="." unique_id=1606017893]
+unique_name_in_owner = true
+script = ExtResource("10_3p7uh")
