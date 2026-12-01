@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Creatures/creature_data.gd" id="1_cd"]
+
+[resource]
+script = ExtResource("1_cd")
+attracted_by = 1
+creature_name = "O Ouvinte"
+sound_event = "event:/exterior/monstro2"
+noticed_text = "O Ouvinte ouviu a alavanca da luz."
+warning_text = "*O rádio pisca e o chiado enlouquece. Alguém está ouvindo.*"
+roar_start_seconds = 20.0
+leave_at_seconds = 28.0
+warning_time = 9.0
+lurk_text = "*Unhas arranham a parede, devagar, procurando o som.*"
+lurk_time = 6.0
+lurk_time_max = 10.0
+leave_text = "*Silêncio. Ele foi embora.*"
+death_text = "O Ouvinte seguiu o som até você."

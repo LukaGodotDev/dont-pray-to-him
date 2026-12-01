@@ -40,6 +40,9 @@ func _process(delta: float) -> void:
 			#print("Both held for 1 sec")
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not DayManager.is_game_running:
+		return
+	
 	if not (event is InputEventKey and event.keycode == KEY_SHIFT):
 		return
 	
@@ -62,12 +65,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		elapsed_verification_time = 0.0
 		esquerdo_apertado = true
 		esquerdo_apertado_na_janela = true
-		print("ESQUERDO")
+		#print("ESQUERDO")
 	elif event.location == KEY_LOCATION_RIGHT and not direito_apertado:
 		elapsed_verification_time = 0.0
 		direito_apertado = true
 		direito_apertado_na_janela = true
-		print("DIREITO")
+		#print("DIREITO")
 	
 	
 func verify_shift_state() -> ShiftState:

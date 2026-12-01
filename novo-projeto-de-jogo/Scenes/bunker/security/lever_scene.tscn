@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://c1i3bb35si7xn"]
+
+[ext_resource type="PackedScene" uid="uid://dvpjh8kftgatk" path="res://Assets/3D/alavanca.glb" id="1_rybxm"]
+
+[node name="LeverScene" unique_id=1125818818 instance=ExtResource("1_rybxm")]

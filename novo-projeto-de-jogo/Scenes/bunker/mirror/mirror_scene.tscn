@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://bslt4eskcedtx"]
+
+[ext_resource type="PackedScene" uid="uid://djhfljtmiwtnc" path="res://Assets/3D/espelho.glb" id="1_lsyuq"]
+
+[node name="MirrorScene" unique_id=861799367 instance=ExtResource("1_lsyuq")]

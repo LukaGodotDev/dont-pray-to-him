@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://rrlxf6rxcjx2"]
+
+[ext_resource type="PackedScene" uid="uid://yec2obfw5wof" path="res://Assets/3D/armario_lado_espelho.glb" id="1_w0dtj"]
+
+[node name="WardroobeScene" unique_id=1260674153 instance=ExtResource("1_w0dtj")]

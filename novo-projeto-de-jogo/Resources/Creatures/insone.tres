@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Creatures/creature_data.gd" id="1_cd"]
+
+[resource]
+script = ExtResource("1_cd")
+attracted_by = 2
+creature_name = "O Insone"
+sound_event = "event:/exterior/monstro3"
+is_major = true
+warning_text = "*O chão treme. A luz falha e o rádio grita. Algo enorme vem devagar.*"
+roar_start_seconds = 19.0
+leave_at_seconds = 33.0
+warning_time = 15.0
+lurk_text = "*Ele está na porta. Vê a luz. Ouve o som. Não se mexa.*"
+lurk_time = 10.0
+lurk_time_max = 14.0
+leave_text = "*O rugido vai sumindo ao longe.*"
+death_text = "O Insone viu e ouviu o seu bunker."
+noticed_text = "O Insone ouviu a alavanca."

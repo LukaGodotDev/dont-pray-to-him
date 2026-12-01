@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://cyxaxp8mmouv5"]
+
+[ext_resource type="PackedScene" uid="uid://cjm3tpog1tc8h" path="res://Assets/3D/mapa.glb" id="1_v0hb8"]
+
+[node name="MapaScene" unique_id=536202477 instance=ExtResource("1_v0hb8")]

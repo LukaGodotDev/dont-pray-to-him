@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="CreatureData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Creatures/creature_data.gd" id="1_cd"]
+
+[resource]
+script = ExtResource("1_cd")
+attracted_by = 0
+creature_name = "O Vigia"
+sound_event = "event:/exterior/monstro1"
+noticed_text = "O Vigia ouviu a alavanca do som."
+warning_text = "*A luz treme. Uma sombra passa pela fresta da porta.*"
+roar_start_seconds = 20.0
+leave_at_seconds = 28.0
+warning_time = 9.0
+lurk_text = "*Algo encosta na porta. Ele procura a luz.*"
+lurk_time = 6.0
+lurk_time_max = 10.0
+leave_text = "*Os passos se afastam.*"
+death_text = "O Vigia encontrou a luz do seu bunker."

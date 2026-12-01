@@ -1,60 +1,172 @@
 [gd_scene format=3 uid="uid://d362v5vah2i7x"]
 
 [ext_resource type="Script" uid="uid://duacctcc35pjp" path="res://Scenes/bunker/script/bunker_room/bunker_room.gd" id="1_2114o"]
+[ext_resource type="PackedScene" uid="uid://b6jvydtumylcn" path="res://Assets/3D/bunker.glb" id="2_ci66o"]
 [ext_resource type="Script" uid="uid://b22a38r7b4v3f" path="res://Scenes/player/scripts/player_camera_3d.gd" id="2_o8fmk"]
-[ext_resource type="Script" uid="uid://b0g66i0kg0o4" path="res://Scenes/bunker/script/walls/walls_controller.gd" id="3_dxvt1"]
+[ext_resource type="PackedScene" uid="uid://dhyju6kiwcqio" path="res://Scenes/bunker/radio/mesa_2.tscn" id="2_y2blw"]
+[ext_resource type="Shader" uid="uid://bp68rcbmeu7qm" path="res://Shaders/CameraPlayerShaderPSX/camera_player_camera_psx.gdshader" id="3_fijqo"]
+[ext_resource type="PackedScene" uid="uid://snvin510dknq" path="res://Scenes/bunker/radio/radio_sceen.tscn" id="3_y2blw"]
+[ext_resource type="PackedScene" uid="uid://62sjo5wmh5l3" path="res://Scenes/bunker/radio/spectrogram_scene.tscn" id="4_5yvm8"]
 [ext_resource type="Script" uid="uid://bdc3wduaqe52e" path="res://Scenes/bunker/script/bunker_room/bunker_state_machine.gd" id="4_65x8s"]
 [ext_resource type="Script" uid="uid://becsabqfx8ray" path="res://Scenes/bunker/script/bunker_room/bunker_states/room_state.gd" id="5_vunje"]
 [ext_resource type="Script" uid="uid://bl51k5e1bdp1g" path="res://Scenes/bunker/script/bunker_room/bunker_states/radio_state.gd" id="6_51en8"]
+[ext_resource type="PackedScene" uid="uid://bn22xdtop46rv" path="res://Scenes/bunker/mirror/pia_scene.tscn" id="6_qig1h"]
+[ext_resource type="PackedScene" uid="uid://c4ucek2ooc631" path="res://Scenes/bunker/mirror/pipe_scene.tscn" id="7_7kskk"]
+[ext_resource type="Script" uid="uid://ct4dav51yqy7n" path="res://Scenes/bunker/script/walls/radio/radio_mode/radio_mode_machine.gd" id="7_2783f"]
 [ext_resource type="Script" uid="uid://cnsvwga8q2rpp" path="res://Scenes/bunker/script/bunker_room/bunker_states/map.gd" id="7_m4ssg"]
 [ext_resource type="Script" uid="uid://c70mr4xpwb4tf" path="res://Scenes/bunker/script/bunker_room/bunker_states/security_state.gd" id="8_gl36i"]
+[ext_resource type="PackedScene" uid="uid://rrlxf6rxcjx2" path="res://Scenes/bunker/mirror/wardroobe_scene.tscn" id="8_rpb4c"]
+[ext_resource type="Script" uid="uid://dpf3x436h0tvo" path="res://Scenes/bunker/script/walls/radio/radio_mode/select.gd" id="8_ym51b"]
 [ext_resource type="Script" uid="uid://b0o5fagkm4nf" path="res://Scenes/bunker/script/bunker_room/bunker_states/mirror_state.gd" id="9_3p7uh"]
+[ext_resource type="Script" uid="uid://dresdm453lm80" path="res://Scenes/bunker/script/walls/radio/radio_mode/tuner.gd" id="9_vk54l"]
 [ext_resource type="Script" uid="uid://q676ga6rdj0d" path="res://Scenes/bunker/script/dialogues/dialogue_player.gd" id="10_3p7uh"]
+[ext_resource type="PackedScene" uid="uid://vjnpijc78xf4" path="res://Scenes/bunker/mirror/cama_scene.tscn" id="10_dydwu"]
+[ext_resource type="Script" uid="uid://ba18tyo5ylwbu" path="res://Scenes/bunker/script/walls/radio/radio_mode/spectrogram.gd" id="10_fijqo"]
+[ext_resource type="PackedScene" uid="uid://2qwkyk43rmkx" path="res://Scenes/bunker/security/security_wall_scene.tscn" id="10_tywfd"]
 [ext_resource type="PackedScene" uid="uid://c1821216pvsrd" path="res://Scenes/bunker/subtitles/legendas_layer.tscn" id="11_37olt"]
+[ext_resource type="PackedScene" uid="uid://ci8hovoq350ap" path="res://Scenes/bunker/security/lever_body_scene.tscn" id="11_d855s"]
+[ext_resource type="PackedScene" uid="uid://dtypfuuy3njc8" path="res://Scenes/bunker/mirror/pillow_scene.tscn" id="11_kfuhs"]
 [ext_resource type="Script" uid="uid://b6vtq47b605t7" path="res://Scenes/bunker/microphone.gd" id="11_yu7wg"]
+[ext_resource type="PackedScene" uid="uid://c1i3bb35si7xn" path="res://Scenes/bunker/security/lever_scene.tscn" id="12_ci66o"]
+[ext_resource type="PackedScene" uid="uid://cyxaxp8mmouv5" path="res://Scenes/bunker/map/mapa_scene.tscn" id="12_jn0yo"]
+[ext_resource type="Texture2D" uid="uid://c75jrp57x4wfs" path="res://icon.svg" id="18_fijqo"]
+[ext_resource type="Material" uid="uid://bse1nb05j22x6" path="res://Shaders/SpectrogramShaderOldTV/old_tv_shader.tres" id="18_h6sbx"]
+[ext_resource type="PackedScene" uid="uid://br8pl4l6hvov8" path="res://Scenes/end/end_game.tscn" id="19_h6sbx"]
+[ext_resource type="PackedScene" uid="uid://bslt4eskcedtx" path="res://Scenes/bunker/mirror/mirror_scene.tscn" id="23_w52uc"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_w52uc"]
+size = Vector3(10, 10, 0.557)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mugx6"]
+transparency = 1
+albedo_color = Color(0.8350241, 0.8350241, 0.8350241, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5yvm8"]
+size = Vector3(11.37, 8.873, 0.508)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rsmht"]
+transparency = 1
+albedo_color = Color(1, 0.67058825, 0.43137255, 0)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7iej1"]
 size = Vector3(5.7050858, 0.49853516, 4.744293)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mugx6"]
-albedo_color = Color(0.6156863, 1, 0.6431373, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rsmht"]
-albedo_color = Color(1, 0.67058825, 0.43137255, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t6na"]
-albedo_color = Color(0.627451, 1, 1, 1)
+transparency = 1
+albedo_color = Color(0.627451, 1, 1, 0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rpb4c"]
+size = Vector3(0.584, 8.741, 8.389)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7iej1"]
-albedo_color = Color(1, 1, 0.3882353, 1)
+transparency = 1
+albedo_color = Color(1, 1, 0.3882353, 0)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mugx6"]
+render_priority = 0
+shader = ExtResource("3_fijqo")
+shader_parameter/pixel_size = 2.0
+shader_parameter/levels = 100.0
+shader_parameter/gamma = Vector2(0.47, 3.535)
+
+[sub_resource type="QuadMesh" id="QuadMesh_7t6na"]
+material = SubResource("ShaderMaterial_mugx6")
+flip_faces = true
+size = Vector2(2, 2)
 
 [node name="BunkerRoom" type="Node3D" unique_id=1736341432]
 script = ExtResource("1_2114o")
 
-[node name="Floor" type="MeshInstance3D" parent="." unique_id=1271651549]
-mesh = SubResource("BoxMesh_7iej1")
+[node name="bunker" parent="." unique_id=792961921 instance=ExtResource("2_ci66o")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+metadata/_edit_lock_ = true
 
 [node name="Walls" type="Node3D" parent="." unique_id=801408855]
 
 [node name="RadioWall" type="MeshInstance3D" parent="Walls" unique_id=821164270]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.12984, -2.6180596)
-mesh = SubResource("BoxMesh_7iej1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5693873, -6.6560426)
+mesh = SubResource("BoxMesh_w52uc")
 surface_material_override/0 = SubResource("StandardMaterial3D_mugx6")
 
+[node name="RadioMesa" parent="Walls/RadioWall" unique_id=836570966 instance=ExtResource("2_y2blw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.94211185, 1.2338475)
+
+[node name="Radio" parent="Walls/RadioWall" unique_id=1817399917 instance=ExtResource("3_y2blw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35165834, 0.3260833, 1.2986512)
+
+[node name="SpectrogramScene" parent="Walls/RadioWall" unique_id=1865631358 instance=ExtResource("4_5yvm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.058846, 1.53364, 1.2909956)
+
 [node name="MirrorWall" type="MeshInstance3D" parent="Walls" unique_id=809053194]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 2.12984, 2.5918674)
-mesh = SubResource("BoxMesh_7iej1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4902046, 7.6032186)
+mesh = SubResource("BoxMesh_5yvm8")
 surface_material_override/0 = SubResource("StandardMaterial3D_rsmht")
 
+[node name="MirrorScene" parent="Walls/MirrorWall" unique_id=861799367 instance=ExtResource("23_w52uc")]
+transform = Transform3D(0.9545244, 0, 0.2981329, 0, 1, 0, -0.2981329, 0, 0.9545244, 2.282442, 1.8994868, -1.0587187)
+metadata/_edit_lock_ = true
+
+[node name="PiaScene" parent="Walls/MirrorWall" unique_id=1278967488 instance=ExtResource("6_qig1h")]
+transform = Transform3D(0.9547608, 0, 0.29737487, 0, 1, 0, -0.29737487, 0, 0.9547608, 2.2321763, 0.1049881, -1.1467786)
+metadata/_edit_lock_ = true
+
+[node name="PipeScene" parent="Walls/MirrorWall" unique_id=1230463070 instance=ExtResource("7_7kskk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.120212555, -0.45675755)
+metadata/_edit_lock_ = true
+
+[node name="WardroobeScene" parent="Walls/MirrorWall" unique_id=1260674153 instance=ExtResource("8_rpb4c")]
+transform = Transform3D(0.9547608, 0, 0.29737487, 0, 1, 0, -0.29737487, 0, 0.9547608, 0.63789463, 2.6441796, -0.7923441)
+metadata/_edit_lock_ = true
+
+[node name="CamaScene" parent="Walls/MirrorWall" unique_id=610849165 instance=ExtResource("10_dydwu")]
+transform = Transform3D(-0.32968956, 0, -0.94408935, 0, 1, 0, 0.94408935, 0, -0.32968956, -2.5932155, -1.418865, -2.4289975)
+metadata/_edit_lock_ = true
+
+[node name="PillowScene" parent="Walls/MirrorWall" unique_id=164593559 instance=ExtResource("11_kfuhs")]
+transform = Transform3D(0.5121646, 0, 0.8588874, 0, 1, 0, -0.8588874, 0, 0.5121646, -2.7457561, -1.3320847, -2.699542)
+metadata/_edit_lock_ = true
+
 [node name="MapWall" type="MeshInstance3D" parent="Walls" unique_id=1205950880]
-transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 2.6023362, 2.12984, -0.010272741)
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 5.9682465, 2.12984, -0.010272741)
 mesh = SubResource("BoxMesh_7iej1")
 surface_material_override/0 = SubResource("StandardMaterial3D_7t6na")
 
+[node name="Node3D" type="Node3D" parent="Walls/MapWall" unique_id=192786379]
+transform = Transform3D(1, 0, 0, 0, 1, -8.351872e-23, 0, -8.351872e-23, 1, 0, 0, 0)
+
+[node name="MapaScene" parent="Walls/MapWall" unique_id=536202477 instance=ExtResource("12_jn0yo")]
+transform = Transform3D(3.5527137e-15, 4.371136e-08, 1, 1, -4.3711385e-08, 0, 4.371139e-08, 1, -4.371139e-08, -0.40441677, -6.2828918, -4.3919926)
+
 [node name="SecurityWall" type="MeshInstance3D" parent="Walls" unique_id=1991798476]
-transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, -2.6085918, 2.12984, -0.010273218)
-mesh = SubResource("BoxMesh_7iej1")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0366654, 2.495545, -0.010273218)
+mesh = SubResource("BoxMesh_rpb4c")
 surface_material_override/0 = SubResource("StandardMaterial3D_7iej1")
+
+[node name="SecurityWallScene" parent="Walls/SecurityWall" unique_id=1298422169 instance=ExtResource("10_tywfd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34848642, 0.49145508, 0)
+
+[node name="LeverLightBodyScene" parent="Walls/SecurityWall/SecurityWallScene" unique_id=2094499720 instance=ExtResource("11_d855s")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0.5803874)
+
+[node name="LeverLight" parent="Walls/SecurityWall/SecurityWallScene/LeverLightBodyScene" unique_id=1125818818 instance=ExtResource("12_ci66o")]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="LeverSoundBodyScene" parent="Walls/SecurityWall/SecurityWallScene" unique_id=1440353609 instance=ExtResource("11_d855s")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, -0.36614662)
+
+[node name="LeverSound" parent="Walls/SecurityWall/SecurityWallScene/LeverSoundBodyScene" unique_id=513612494 instance=ExtResource("12_ci66o")]
+transform = Transform3D(0.49999997, -0.86602545, 0, 0.86602545, 0.49999997, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="LightsNode" type="Node3D" parent="." unique_id=1423117208]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="LightsNode" unique_id=932901901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.458992, 0)
+light_color = Color(1, 0.669206, 0.89310443, 1)
+light_energy = 16.0
+shadow_enabled = true
+distance_fade_enabled = true
+omni_range = 14.423
+omni_attenuation = 0.905
 
 [node name="PlayerCamera3D" type="Camera3D" parent="." unique_id=1117717646]
 unique_name_in_owner = true
@@ -62,8 +174,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.783, 0)
 fov = 75.32762
 script = ExtResource("2_o8fmk")
 
-[node name="WallsController" type="Node" parent="." unique_id=1214204265]
-script = ExtResource("3_dxvt1")
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlayerCamera3D" unique_id=96382988]
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_7t6na")
 
 [node name="BunkerStateMachine" type="Node" parent="." unique_id=2002434769 node_paths=PackedStringArray("initial_state")]
 unique_name_in_owner = true
@@ -78,6 +191,25 @@ bunker_room = NodePath("../..")
 script = ExtResource("6_51en8")
 state = 1
 bunker_room = NodePath("../..")
+
+[node name="RadioModeMachine" type="Node" parent="BunkerStateMachine/RADIO" unique_id=389971511 node_paths=PackedStringArray("initial_state")]
+unique_name_in_owner = true
+script = ExtResource("7_2783f")
+initial_state = NodePath("SELECT")
+
+[node name="SELECT" type="Node" parent="BunkerStateMachine/RADIO/RadioModeMachine" unique_id=2025529480 node_paths=PackedStringArray("bunker_room")]
+script = ExtResource("8_ym51b")
+bunker_room = NodePath("../../../..")
+
+[node name="TUNER" type="Node" parent="BunkerStateMachine/RADIO/RadioModeMachine" unique_id=2085218411 node_paths=PackedStringArray("bunker_room")]
+script = ExtResource("9_vk54l")
+mode = 1
+bunker_room = NodePath("../../../..")
+
+[node name="SPECTROGRAM" type="Node" parent="BunkerStateMachine/RADIO/RadioModeMachine" unique_id=887156671 node_paths=PackedStringArray("bunker_room")]
+script = ExtResource("10_fijqo")
+mode = 2
+bunker_room = NodePath("../../../..")
 
 [node name="MAP" type="Node" parent="BunkerStateMachine" unique_id=233371981 node_paths=PackedStringArray("bunker_room")]
 script = ExtResource("7_m4ssg")
@@ -108,3 +240,45 @@ unique_name_in_owner = true
 
 [node name="LegendasLayer" parent="SubtitlesLayer" unique_id=590150768 instance=ExtResource("11_37olt")]
 visible = false
+
+[node name="SpectrogramPlaceholderLayer" type="CanvasLayer" parent="." unique_id=1588085157]
+unique_name_in_owner = true
+
+[node name="SpectrogramTexture" type="TextureRect" parent="SpectrogramPlaceholderLayer" unique_id=1704653497]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -431.0
+offset_top = -297.0
+offset_right = -26.0
+offset_bottom = 69.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("18_fijqo")
+stretch_mode = 3
+
+[node name="SpectrogramShaderOverlay" type="TextureRect" parent="SpectrogramPlaceholderLayer" unique_id=1698237111]
+unique_name_in_owner = true
+visible = false
+material = ExtResource("18_h6sbx")
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -431.0
+offset_top = -297.0
+offset_right = -26.0
+offset_bottom = 69.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("18_fijqo")
+stretch_mode = 3
+
+[node name="EndGameLayer" type="CanvasLayer" parent="." unique_id=522028907]
+
+[node name="EndGame" parent="EndGameLayer" unique_id=300667973 instance=ExtResource("19_h6sbx")]

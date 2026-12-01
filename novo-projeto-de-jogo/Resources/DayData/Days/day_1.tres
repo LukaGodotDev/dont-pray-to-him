@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="DayData" format=3 uid="uid://c0en2efaxck36"]
+
+[ext_resource type="Script" uid="uid://icrw6m0bjab0" path="res://Resources/Dialogues/dialogue_data.gd" id="1_a3t51"]
+[ext_resource type="Script" uid="uid://bw7dhwtd7r3go" path="res://Resources/DayData/day_data.gd" id="2_mvtpl"]
+[ext_resource type="Resource" uid="uid://d4dcvjcpmfop2" path="res://Resources/Dialogues/Datas/teste_socorro.tres" id="2_un5ks"]
+[ext_resource type="Script" path="res://Resources/Creatures/creature_data.gd" id="cr_script"]
+[ext_resource type="Resource" path="res://Resources/Creatures/vigia.tres" id="cr_v"]
+[ext_resource type="Resource" path="res://Resources/Creatures/ouvinte.tres" id="cr_o"]
+
+[resource]
+script = ExtResource("2_mvtpl")
+dialogues_day = Array[ExtResource("1_a3t51")]([ExtResource("2_un5ks")])
+creatures = Array[ExtResource("cr_script")]([ExtResource("cr_v")])
+bulletin_title = "BOLETIM DA CORPORAÇÃO · DIA 1"
+bulletin_text = "Agente, este bunker é o seu posto.
+Shift esquerdo e Shift direito giram a sua visão.
+Segure os dois Shifts por 1 segundo para se aproximar de uma parede ou sair dela.
+---
+RÁDIO: escolha o sintonizador com os dois Shifts.
+Shift esquerdo troca o botão (frequência principal ou decimal), Shift direito gira.
+As frequências vão de 88.0 a 108.9. Ouça os pedidos de socorro e descubra onde estão.
+---
+MAPA: Shift esquerdo troca a linha, Shift direito troca a coluna, os dois Shifts enviam o comboio.
+Um dia sem nenhum comboio enviado é um dia perdido.
+---
+CONTROLE: Shift esquerdo escolhe a alavanca, Shift direito puxa. Os dois Shifts apagam luz e som.
+ESPELHO: os dois Shifts para dormir e encerrar o dia.
+---
+ALERTA: há relatos de uma criatura atraída pela LUZ.
+Se a luz tremer e uma sombra passar pela porta, apague a luz e espere ela ir embora.
+---
+REGRAS DE SOBREVIVÊNCIA:
+Com a criatura parada na porta, NÃO toque em nenhuma alavanca. Ela ouve o barulho.
+Desligar tudo de uma vez trava as alavancas por alguns segundos. Use só quando precisar."
+metadata/_custom_type_script = "uid://bw7dhwtd7r3go"

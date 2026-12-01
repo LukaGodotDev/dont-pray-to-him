@@ -43,20 +43,19 @@ func ask() -> void:
 	if dialogue_player.is_playing:
 		return
 	
-	var clue := Notebook.clues[selected_index]
+	var clue := get_selected_clue()
 	var inquiry := find_inquiry(clue)
 	
 	var lines: Array[DialogueLines] = []
 	if inquiry:
-		if not Notebook.is_decoded(clue) or Notebook.decoded_clues.has(clue):
+		if not inquiry.requires_decoded or Notebook.is_decoded(clue):
 			lines.append(inquiry.question)
-			for responses in inquiry.response:
-				lines.append(responses)
+			lines.append_array(inquiry.response)
+				
 		else:
-			for responses in inquiry.fallback_response:
-				lines.append(responses)
+			lines.append_array(inquiry.fallback_response)
 	else:
-		lines.append(dialogue_player.current_dialogue_data.fallback_response)
+		lines.append_array(dialogue_player.current_dialogue_data.fallback_response)
 	
 	if lines.size() > 0:
 		dialogue_player.play_lines(lines)

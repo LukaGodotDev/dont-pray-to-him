@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dhyju6kiwcqio"]
+
+[ext_resource type="PackedScene" uid="uid://c8eocyhqwa4bn" path="res://Assets/3D/mesa.glb" id="1_11twf"]
+
+[node name="RadioMesa" unique_id=836570966 instance=ExtResource("1_11twf")]

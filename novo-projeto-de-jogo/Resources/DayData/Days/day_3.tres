@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DayData" format=3 uid="uid://bfqwkrmbti0mk"]
+
+[ext_resource type="Script" uid="uid://icrw6m0bjab0" path="res://Resources/Dialogues/dialogue_data.gd" id="1_w5dmf"]
+[ext_resource type="Resource" uid="uid://d4dcvjcpmfop2" path="res://Resources/Dialogues/Datas/teste_socorro.tres" id="2_b10j1"]
+[ext_resource type="Script" uid="uid://bw7dhwtd7r3go" path="res://Resources/DayData/day_data.gd" id="2_yw4dj"]
+[ext_resource type="Script" path="res://Resources/Creatures/creature_data.gd" id="cr_script"]
+[ext_resource type="Resource" path="res://Resources/Creatures/vigia.tres" id="cr_v"]
+[ext_resource type="Resource" path="res://Resources/Creatures/ouvinte.tres" id="cr_o"]
+[ext_resource type="Resource" path="res://Resources/Creatures/insone.tres" id="cr_i"]
+
+[resource]
+script = ExtResource("2_yw4dj")
+dialogues_day = Array[ExtResource("1_w5dmf")]([ExtResource("2_b10j1")])
+creatures = Array[ExtResource("cr_script")]([ExtResource("cr_o"), ExtResource("cr_v"), ExtResource("cr_i")])
+bulletin_title = "BOLETIM DA CORPORAÇÃO · DIA 3"
+bulletin_text = "Último dia de operação deste posto.
+ALERTA MÁXIMO: uma terceira criatura, O Insone, foi vista. Ele VÊ e OUVE.
+Quando ele vier, a luz pisca, o rádio enlouquece e o chão treme. Apague a luz E o som.
+Ele anda devagar, mas fica mais tempo na porta.
+---
+A Corporação agradece o seu serviço. Os resultados deste turno decidirão o seu destino."
+metadata/_custom_type_script = "uid://bw7dhwtd7r3go"

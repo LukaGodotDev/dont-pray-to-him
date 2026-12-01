@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dtypfuuy3njc8"]
+
+[ext_resource type="PackedScene" uid="uid://cs68nn05yeh3v" path="res://Assets/3D/travesseiro.glb" id="1_t72en"]
+
+[node name="PillowScene" unique_id=164593559 instance=ExtResource("1_t72en")]

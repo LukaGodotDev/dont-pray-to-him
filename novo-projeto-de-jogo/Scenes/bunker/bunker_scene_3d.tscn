@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://ci34otiu6o5gv"]
+
+[ext_resource type="PackedScene" uid="uid://b6jvydtumylcn" path="res://Assets/3D/bunker.glb" id="1_lujg8"]
+
+[node name="BunkerScene3D" unique_id=792961921 instance=ExtResource("1_lujg8")]

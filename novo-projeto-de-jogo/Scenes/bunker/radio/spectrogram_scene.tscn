@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://62sjo5wmh5l3"]
+
+[ext_resource type="Material" uid="uid://cjebbfovoviw6" path="res://Shaders/SpectrogramShaderFiles/spectrogram_files_shader.tres" id="1_yc60p"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_yc60p"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="Gradient" id="Gradient_ddeq3"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7iej1"]
+gradient = SubResource("Gradient_ddeq3")
+
+[node name="SpectrogramScene" type="Node3D" unique_id=1865631358]
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=424870797]
+transparent = false
+texture = SubResource("ViewportTexture_yc60p")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=832264275]
+size = Vector2i(256, 220)
+
+[node name="SpectrogramTexture" type="TextureRect" parent="SubViewport" unique_id=1937285433]
+unique_name_in_owner = true
+material = ExtResource("1_yc60p")
+offset_right = 256.0
+offset_bottom = 220.0
+texture = SubResource("GradientTexture1D_7iej1")

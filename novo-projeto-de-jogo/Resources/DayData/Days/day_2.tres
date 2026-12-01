@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DayData" format=3 uid="uid://b2yh75emhcowq"]
+
+[ext_resource type="Script" uid="uid://icrw6m0bjab0" path="res://Resources/Dialogues/dialogue_data.gd" id="1_p4sqg"]
+[ext_resource type="Resource" uid="uid://d4dcvjcpmfop2" path="res://Resources/Dialogues/Datas/teste_socorro.tres" id="2_5scjo"]
+[ext_resource type="Script" uid="uid://bw7dhwtd7r3go" path="res://Resources/DayData/day_data.gd" id="2_mklmh"]
+[ext_resource type="Script" path="res://Resources/Creatures/creature_data.gd" id="cr_script"]
+[ext_resource type="Resource" path="res://Resources/Creatures/vigia.tres" id="cr_v"]
+[ext_resource type="Resource" path="res://Resources/Creatures/ouvinte.tres" id="cr_o"]
+
+[resource]
+script = ExtResource("2_mklmh")
+dialogues_day = Array[ExtResource("1_p4sqg")]([ExtResource("2_5scjo")])
+creatures = Array[ExtResource("cr_script")]([ExtResource("cr_v"), ExtResource("cr_o")])
+bulletin_title = "BOLETIM DA CORPORAÇÃO · DIA 2"
+bulletin_text = "ALERTA: uma segunda criatura foi vista na região. Ela é atraída pelo SOM.
+Quando ela vem, o rádio pisca em vermelho e o chiado enlouquece. Desligue o som até ela ir embora.
+---
+SINTOMAS: os Filhos se disfarçam de sobreviventes.
+Choro e gagueira aparecem no espectrograma. Nem toda tosse é um sintoma.
+Nunca envie um comboio para um Filho."
+metadata/_custom_type_script = "uid://bw7dhwtd7r3go"

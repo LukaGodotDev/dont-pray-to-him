@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://snvin510dknq"]
+
+[ext_resource type="PackedScene" uid="uid://dxjvrxlm0wc1y" path="res://Assets/3D/radio.glb" id="1_df42k"]
+[ext_resource type="Material" uid="uid://chgsey8hfcwcb" path="res://Shaders/SpectrogramShaderOldTV/radio_old_tv_shader.tres" id="2_goym2"]
+[ext_resource type="Script" uid="uid://durcohpslo66o" path="res://Scenes/bunker/radio/radio_sceen.gd" id="2_pwlg2"]
+[ext_resource type="Texture2D" uid="uid://c75jrp57x4wfs" path="res://icon.svg" id="3_pwlg2"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7iej1"]
+viewport_path = NodePath("radio/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7t6na"]
+albedo_color = Color(2.2706914, 0.07077708, 0.051225834, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7iej1"]
+material = SubResource("StandardMaterial3D_7t6na")
+size = Vector3(0.026550293, 0.0062408447, 0.003967285)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pwlg2"]
+material = SubResource("StandardMaterial3D_7t6na")
+size = Vector3(0.048919678, 0.0062408447, 0.003967285)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mugx6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7t6na"]
+material = SubResource("StandardMaterial3D_mugx6")
+size = Vector3(0.07, 0.065, 0.06201172)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xone"]
+material = SubResource("StandardMaterial3D_mugx6")
+size = Vector3(0.07, 0.065, 0.06201172)
+
+[node name="Radio" unique_id=1817399917 instance=ExtResource("1_df42k")]
+script = ExtResource("2_pwlg2")
+
+[node name="SubViewport" type="SubViewport" parent="radio" parent_id_path=PackedInt32Array(189577869) index="0" unique_id=1877790496]
+size = Vector2i(112, 52)
+
+[node name="SpectrogramShaderOverlay" type="TextureRect" parent="radio/SubViewport" index="0" unique_id=1000504006]
+unique_name_in_owner = true
+material = ExtResource("2_goym2")
+offset_right = 128.0
+offset_bottom = 128.0
+texture = ExtResource("3_pwlg2")
+stretch_mode = 3
+
+[node name="StaticSprite" type="Sprite3D" parent="radio" parent_id_path=PackedInt32Array(189577869) index="1" unique_id=82811154]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12476373, 0, 0.31857288)
+transparent = false
+texture = SubResource("ViewportTexture_7iej1")
+
+[node name="DecimalStart" type="Marker3D" parent="radio" parent_id_path=PackedInt32Array(189577869) index="2" unique_id=1832963378]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.495627, 0.20962049, 0.34381676)
+
+[node name="DecimalEnd" type="Marker3D" parent="radio" parent_id_path=PackedInt32Array(189577869) index="3" unique_id=416383878]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.495627, -0.21451817, 0.34381676)
+
+[node name="MainStart" type="Marker3D" parent="radio" parent_id_path=PackedInt32Array(189577869) index="4" unique_id=1463827079]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7081861, 0.24586327, 0.34381676)
+
+[node name="MainEnd" type="Marker3D" parent="radio" parent_id_path=PackedInt32Array(189577869) index="5" unique_id=1514118764]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7081861, -0.2536996, 0.34381676)
+
+[node name="DecimalNeedle" type="MeshInstance3D" parent="radio" parent_id_path=PackedInt32Array(189577869) index="6" unique_id=291291769]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5088159, 0.20829302, 0.34447208)
+mesh = SubResource("BoxMesh_7iej1")
+
+[node name="MainDecimalNeedle" type="MeshInstance3D" parent="radio" parent_id_path=PackedInt32Array(189577869) index="7" unique_id=1048417440]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6815579, 0.2427533, 0.34447208)
+mesh = SubResource("BoxMesh_pwlg2")
+
+[node name="Node3D" type="Node3D" parent="radio" parent_id_path=PackedInt32Array(189577869) index="8" unique_id=366183317]
+
+[node name="MainButtonRadio" type="MeshInstance3D" parent="radio/Node3D" index="0" unique_id=1953818067]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0972707, 0.61893404, 0.35223013)
+mesh = SubResource("BoxMesh_7t6na")
+
+[node name="DecimalButtonRadio" type="MeshInstance3D" parent="radio/Node3D" index="1" unique_id=1384538279]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0896301, 0.3178724, 0.35607827)
+mesh = SubResource("BoxMesh_0xone")

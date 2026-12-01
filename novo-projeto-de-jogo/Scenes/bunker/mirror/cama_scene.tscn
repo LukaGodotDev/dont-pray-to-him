@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://vjnpijc78xf4"]
+
+[ext_resource type="PackedScene" uid="uid://dwto28ymecwrm" path="res://Assets/3D/cama.glb" id="1_8w6dn"]
+
+[node name="CamaScene" unique_id=610849165 instance=ExtResource("1_8w6dn")]
