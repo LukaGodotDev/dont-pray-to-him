@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_83jow"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_is8k6"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_klcac"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_7clki"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_oapsp"]
+
+[sub_resource type="Resource" id="Resource_6awf8"]
+script = ExtResource("1_83jow")
+text = "Can't say, friend. My memory's not what it was."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_f1eaj"]
+script = ExtResource("3_klcac")
+title = "The man in the white coat"
+decoded_text = "THE THIRD ROW"
+is_encrypted = false
+
+[sub_resource type="Resource" id="Resource_6pudl"]
+script = ExtResource("1_83jow")
+speaker = 1
+text = "Bram, did the man say his name?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_70fi8"]
+script = ExtResource("1_83jow")
+text = "No. But his coat had wings stitched on it. The Corporation's wings."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_h1swx"]
+script = ExtResource("2_is8k6")
+clue = SubResource("Resource_f1eaj")
+question = SubResource("Resource_6pudl")
+response = Array[ExtResource("1_83jow")]([SubResource("Resource_70fi8")])
+
+[sub_resource type="Resource" id="Resource_ca67s"]
+script = ExtResource("1_83jow")
+text = "This is Bram. I keep the bridge up north. Well... kept it."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_mqtov"]
+script = ExtResource("1_83jow")
+text = "It broke two nights ago. I'm stuck on what's left of it."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_3v54r"]
+script = ExtResource("1_83jow")
+text = "Before it fell, a man in a white coat crossed it, carrying a metal case. He was shaking."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_g06gn"]
+script = ExtResource("1_83jow")
+text = "He asked me where the third row of shelters was. That's all he said."
+duration = 3.0
+clue = SubResource("Resource_f1eaj")
+
+[sub_resource type="Resource" id="Resource_20rr6"]
+script = ExtResource("5_oapsp")
+seed = 0.1
+symptom = 1
+
+[resource]
+script = ExtResource("4_7clki")
+frequency = 971
+lines = Array[ExtResource("1_83jow")]([SubResource("Resource_ca67s"), SubResource("Resource_mqtov"), SubResource("Resource_3v54r"), SubResource("Resource_g06gn")])
+inquiries = Array[ExtResource("2_is8k6")]([SubResource("Resource_h1swx")])
+fallback_response = Array[ExtResource("1_83jow")]([SubResource("Resource_6awf8")])
+correct_coordinate = Vector2i(4, 0)
+spectrogram = SubResource("Resource_20rr6")
+is_main_quest = true
+moral_weight = 2
+convoy_reward = 0
+voice_tone = 0.85

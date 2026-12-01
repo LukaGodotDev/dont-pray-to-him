@@ -24,15 +24,38 @@ const META_TWEEN := &"_hl_tween"
 const META_ORIGINALS := &"_hl_originals"
 
 
+## Nós com brilho ligado agora (só os pedidos, não os filhos). A mão que
+## aponta (HandPointer) usa esta lista para saber para onde apontar.
+static var active: Array[Node] = []
+
+
 static func set_highlight(node: Node, on: bool) -> void:
 	if node == null:
 		return
+	if on and not active.has(node):
+		active.append(node)
+	elif not on:
+		active.erase(node)
+	_apply(node, on)
+
+
+## Nós com brilho que ainda existem (troca de cena apaga os outros).
+static func get_active() -> Array[Node]:
+	var alive: Array[Node] = []
+	for node in active:
+		if is_instance_valid(node) and node.is_inside_tree():
+			alive.append(node)
+	active = alive
+	return alive
+
+
+static func _apply(node: Node, on: bool) -> void:
 	if node is MeshInstance3D:
 		_set_mesh(node, on)
 	elif node is SpriteBase3D:
 		_set_sprite(node, on)
 	for child in node.get_children():
-		set_highlight(child, on)
+		_apply(child, on)
 
 
 ## Liga o brilho só no nó escolhido e desliga nos outros da lista.

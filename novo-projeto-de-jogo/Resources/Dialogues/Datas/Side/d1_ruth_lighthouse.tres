@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_axmys"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_ufq8f"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_d3p1i"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_5wt6x"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_6ek0g"]
+
+[sub_resource type="Resource" id="Resource_e5clm"]
+script = ExtResource("1_axmys")
+text = "I don't know anything about that. Please, just send help."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_oea14"]
+script = ExtResource("3_d3p1i")
+title = "Ruth's shelter"
+decoded_text = "THE LIGHTHOUSE"
+is_encrypted = false
+
+[sub_resource type="Resource" id="Resource_gl8uo"]
+script = ExtResource("1_axmys")
+speaker = 1
+text = "Ruth, how many of you are there?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_uecwf"]
+script = ExtResource("1_axmys")
+text = "Just me and my husband. He hurt his leg on the stairs. We can't walk far."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_kosa0"]
+script = ExtResource("2_ufq8f")
+clue = SubResource("Resource_oea14")
+question = SubResource("Resource_gl8uo")
+response = Array[ExtResource("1_axmys")]([SubResource("Resource_uecwf")])
+
+[sub_resource type="Resource" id="Resource_isxxw"]
+script = ExtResource("1_axmys")
+text = "Hello? Anyone? This is Ruth, the lighthouse keeper."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_nmfqj"]
+script = ExtResource("1_axmys")
+text = "The lamp went dark three nights ago. Our food ran out yesterday."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_eovbx"]
+script = ExtResource("1_axmys")
+text = "We are up in the lighthouse, by the water. Please hurry."
+duration = 3.0
+clue = SubResource("Resource_oea14")
+
+[sub_resource type="Resource" id="Resource_1nrlc"]
+script = ExtResource("5_6ek0g")
+seed = 3.0
+
+[resource]
+script = ExtResource("4_5wt6x")
+frequency = 903
+lines = Array[ExtResource("1_axmys")]([SubResource("Resource_isxxw"), SubResource("Resource_nmfqj"), SubResource("Resource_eovbx")])
+inquiries = Array[ExtResource("2_ufq8f")]([SubResource("Resource_kosa0")])
+fallback_response = Array[ExtResource("1_axmys")]([SubResource("Resource_e5clm")])
+correct_coordinate = Vector2i(5, 1)
+spectrogram = SubResource("Resource_1nrlc")
+voice = 2
+voice_tone = 0.6

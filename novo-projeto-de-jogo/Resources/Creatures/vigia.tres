@@ -5,15 +5,15 @@
 [resource]
 script = ExtResource("1_cd")
 attracted_by = 0
-creature_name = "O Vigia"
+creature_name = "The Watcher"
 sound_event = "event:/exterior/monstro1"
-noticed_text = "O Vigia ouviu a alavanca do som."
-warning_text = "*A luz treme. Uma sombra passa pela fresta da porta.*"
+noticed_text = "The Watcher heard the sound lever."
+warning_text = "*The light trembles. A shadow passes through the crack of the door.*"
 roar_start_seconds = 20.0
 leave_at_seconds = 28.0
 warning_time = 9.0
-lurk_text = "*Algo encosta na porta. Ele procura a luz.*"
+lurk_text = "*Something leans on the door. It is looking for the light.*"
 lurk_time = 6.0
 lurk_time_max = 10.0
-leave_text = "*Os passos se afastam.*"
-death_text = "O Vigia encontrou a luz do seu bunker."
+leave_text = "*The footsteps fade away.*"
+death_text = "The Watcher found the light of your bunker."

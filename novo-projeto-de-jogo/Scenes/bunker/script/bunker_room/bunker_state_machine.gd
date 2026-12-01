@@ -25,25 +25,25 @@ func connect_signals() -> void:
 	ShiftTranslator.both_held.connect(on_both_held)
 
 func on_both_held() -> void:
-	if is_blocked_by_bulletin():
+	if is_blocked_by_sleep() or is_blocked_by_bulletin():
 		return
 	if current_state:
 		current_state.on_both_held()
 
 func on_both_tapped() -> void:
-	if is_blocked_by_bulletin() or is_blocked_by_blackout():
+	if is_blocked_by_sleep() or is_blocked_by_bulletin() or is_blocked_by_blackout():
 		return
 	if current_state:
 		current_state.on_both_tapped()
 
 func on_right_tapped() -> void:
-	if is_blocked_by_bulletin() or is_blocked_by_blackout():
+	if is_blocked_by_sleep() or is_blocked_by_bulletin() or is_blocked_by_blackout():
 		return
 	if current_state:
 		current_state.on_right_tapped()
 
 func on_left_tapped() -> void:
-	if is_blocked_by_bulletin() or is_blocked_by_blackout():
+	if is_blocked_by_sleep() or is_blocked_by_bulletin() or is_blocked_by_blackout():
 		return
 	if current_state:
 		current_state.on_left_tapped()
@@ -82,6 +82,11 @@ func is_blocked_by_blackout() -> bool:
 		return false
 	print("[TESTE] Tudo desligado: só dá para olhar")
 	return true
+
+## Dormindo (piscadas e olhos fechados): nenhum Shift funciona.
+func is_blocked_by_sleep() -> bool:
+	var room := get_parent() as BunkerRoom
+	return room != null and room.day_clock != null and room.day_clock.sleeping
 
 ## Com o boletim aberto, os Shifts são dele (trocar página), não da sala.
 func is_blocked_by_bulletin() -> bool:

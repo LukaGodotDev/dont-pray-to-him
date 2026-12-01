@@ -5,15 +5,15 @@
 [resource]
 script = ExtResource("1_cd")
 attracted_by = 1
-creature_name = "O Ouvinte"
+creature_name = "The Listener"
 sound_event = "event:/exterior/monstro2"
-noticed_text = "O Ouvinte ouviu a alavanca da luz."
-warning_text = "*O rádio pisca e o chiado enlouquece. Alguém está ouvindo.*"
+noticed_text = "The Listener heard the light lever."
+warning_text = "*The radio flashes and the static goes wild. Someone is listening.*"
 roar_start_seconds = 20.0
 leave_at_seconds = 28.0
 warning_time = 9.0
-lurk_text = "*Unhas arranham a parede, devagar, procurando o som.*"
+lurk_text = "*Claws scrape the wall, slowly, searching for the sound.*"
 lurk_time = 6.0
 lurk_time_max = 10.0
-leave_text = "*Silêncio. Ele foi embora.*"
-death_text = "O Ouvinte seguiu o som até você."
+leave_text = "*Silence. It is gone.*"
+death_text = "The Listener followed the sound to you."

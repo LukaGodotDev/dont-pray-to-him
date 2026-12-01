@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_nqdlg"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_ac7vl"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_lqmxd"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_eipyx"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_rdh5d"]
+
+[sub_resource type="Resource" id="Resource_80k5u"]
+script = ExtResource("1_nqdlg")
+text = "I don't know... Mom didn't tell me that."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_x1b01"]
+script = ExtResource("3_lqmxd")
+title = "Ada's hint"
+decoded_text = "TOWER NORTHWEST"
+
+[sub_resource type="Resource" id="Resource_l6ynk"]
+script = ExtResource("1_nqdlg")
+speaker = 1
+text = "Ada, can you see anything else outside?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_jn7v2"]
+script = ExtResource("1_nqdlg")
+text = "Only the tower and the road. Mom told us not to open the door."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_shs3o"]
+script = ExtResource("2_ac7vl")
+clue = SubResource("Resource_x1b01")
+question = SubResource("Resource_l6ynk")
+response = Array[ExtResource("1_nqdlg")]([SubResource("Resource_jn7v2")])
+
+[sub_resource type="Resource" id="Resource_p007r"]
+script = ExtResource("1_nqdlg")
+text = "Is this the rescue? Mom said to call on this number."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_rjsko"]
+script = ExtResource("1_nqdlg")
+text = "We are in a shelter. There's a big radio tower one square to the northwest."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_3gup3"]
+script = ExtResource("1_nqdlg")
+text = "My little brother won't stop crying. Please come."
+duration = 3.0
+clue = SubResource("Resource_x1b01")
+
+[sub_resource type="Resource" id="Resource_rgtra"]
+script = ExtResource("5_rdh5d")
+seed = 4.2
+symptom = 4
+
+[resource]
+script = ExtResource("4_eipyx")
+frequency = 1012
+lines = Array[ExtResource("1_nqdlg")]([SubResource("Resource_p007r"), SubResource("Resource_rjsko"), SubResource("Resource_3gup3")])
+inquiries = Array[ExtResource("2_ac7vl")]([SubResource("Resource_shs3o")])
+fallback_response = Array[ExtResource("1_nqdlg")]([SubResource("Resource_80k5u")])
+correct_coordinate = Vector2i(4, 4)
+spectrogram = SubResource("Resource_rgtra")
+voice = 2
+voice_tone = 0.15

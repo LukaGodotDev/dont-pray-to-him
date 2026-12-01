@@ -11,10 +11,13 @@ const MIN_INTERVAL := 0.07
 
 ## Eventos de cada voz, na ordem: a, e, i, o, u, consoante.
 const VOICE_EVENTS := {
-	DialogueLines.Voice.VOZ2: ["event:/falas/voz2/a", "event:/falas/voz2/e", "event:/falas/voz2/i", "event:/falas/voz2/o", "event:/falas/voz2/u", "event:/falas/voz2/consoante"],
-	DialogueLines.Voice.VOZ3: ["event:/falas/voz3/a", "event:/falas/voz3/e", "event:/falas/voz3/i", "event:/falas/voz3/o", "event:/falas/voz3/u", "event:/falas/voz3/consoante"],
-	DialogueLines.Voice.VOZ4: ["event:/falas/voz4/a", "event:/falas/voz4/e", "event:/falas/voz4/i", "event:/falas/voz4/o", "event:/falas/voz4/u", "event:/falas/voz4/consoante"],
+	DialogueLines.Voice.MULHER: ["event:/falas/vozMulher/a", "event:/falas/vozMulher/e", "event:/falas/vozMulher/i", "event:/falas/vozMulher/o", "event:/falas/vozMulher/u", "event:/falas/vozMulher/consoante"],
 	DialogueLines.Voice.JOVEM_MASC: ["event:/falas/vozJovemMasc/vozJovemMascA", "event:/falas/vozJovemMasc/vozJovemMascE", "event:/falas/vozJovemMasc/vozJovemMascI", "event:/falas/vozJovemMasc/vozJovemMascO", "event:/falas/vozJovemMasc/vozJovemMascU", "event:/falas/vozJovemMasc/vozJovemMascCons"],
+}
+## Parâmetro de tom de cada voz no FMOD (0 = agudo, 1 = grave).
+const TONE_PARAM := {
+	DialogueLines.Voice.MULHER: "tomVozFem",
+	DialogueLines.Voice.JOVEM_MASC: "tomVozMasc",
 }
 const VOWEL_INDEX := {"a": 0, "e": 1, "i": 2, "o": 3, "u": 4}
 const ACCENTS := {
@@ -32,18 +35,22 @@ var volume_provider: Callable
 
 var text: String = ""
 var events: Array = []
+var tone_param: String = ""
+var tone: float = 0.5
 var seconds_per_char: float = 0.0
 var elapsed: float = 0.0
 var next_char: int = 0
 var since_last: float = 999.0
 
 
-func speak(line_text: String, duration: float, voice: DialogueLines.Voice) -> void:
+func speak(line_text: String, duration: float, voice: DialogueLines.Voice, voice_tone: float = 0.5) -> void:
 	stop()
 	if not VOICE_EVENTS.has(voice) or line_text.is_empty() or duration <= 0.0:
 		return
 	text = line_text.to_lower()
 	events = VOICE_EVENTS[voice]
+	tone_param = TONE_PARAM[voice]
+	tone = voice_tone
 	seconds_per_char = duration / text.length()
 	elapsed = 0.0
 	next_char = 0
@@ -96,4 +103,5 @@ func _play(event_path: String) -> void:
 	var event := sound.start_event(event_path)
 	if event:
 		event.set_volume(volume)
+		event.set_parameter_by_name(tone_param, tone)
 		event.release()  # toca até o fim e se apaga sozinho

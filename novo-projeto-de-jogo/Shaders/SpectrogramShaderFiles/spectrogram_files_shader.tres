@@ -4,8 +4,9 @@
 
 [resource]
 shader = ExtResource("1_ne138")
-shader_parameter/symptom = 0
-shader_parameter/seed = 0.62
+shader_parameter/has_signal = true
+shader_parameter/symptom = 4
+shader_parameter/seed = 0.0
 shader_parameter/pitch = 0.1
 shader_parameter/speed = 0.6
 shader_parameter/window_seconds = 10.74

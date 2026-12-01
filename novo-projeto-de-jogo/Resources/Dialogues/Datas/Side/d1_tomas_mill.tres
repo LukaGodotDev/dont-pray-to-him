@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_peaoh"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_1fx4s"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_85ry4"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_pup1q"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_w4td2"]
+
+[sub_resource type="Resource" id="Resource_t8ro3"]
+script = ExtResource("1_peaoh")
+text = "I don't know about that. Please, the dust is getting worse."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_a2kvh"]
+script = ExtResource("3_85ry4")
+title = "Tomas' code"
+decoded_text = "G6"
+
+[sub_resource type="Resource" id="Resource_xsp8t"]
+script = ExtResource("1_peaoh")
+speaker = 1
+text = "Tomas, where exactly is the mill?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_m1h3v"]
+script = ExtResource("1_peaoh")
+text = "Where the blades still turn. When the wind is strong you can hear them creak."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_6e3ek"]
+script = ExtResource("2_1fx4s")
+clue = SubResource("Resource_a2kvh")
+question = SubResource("Resource_xsp8t")
+response = Array[ExtResource("1_peaoh")]([SubResource("Resource_m1h3v")])
+
+[sub_resource type="Resource" id="Resource_lmdno"]
+script = ExtResource("1_peaoh")
+text = "Tomas here... from the old mill."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_bnubs"]
+script = ExtResource("1_peaoh")
+text = "The dust got into my lungs. It's only a cough, I swear I'm human."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_ak44o"]
+script = ExtResource("1_peaoh")
+text = "I'll send my position in code, in case they're listening."
+duration = 3.0
+clue = SubResource("Resource_a2kvh")
+
+[sub_resource type="Resource" id="Resource_hxhcp"]
+script = ExtResource("5_w4td2")
+seed = 8.4
+symptom = 1
+
+[resource]
+script = ExtResource("4_pup1q")
+frequency = 957
+lines = Array[ExtResource("1_peaoh")]([SubResource("Resource_lmdno"), SubResource("Resource_bnubs"), SubResource("Resource_ak44o")])
+inquiries = Array[ExtResource("2_1fx4s")]([SubResource("Resource_6e3ek")])
+fallback_response = Array[ExtResource("1_peaoh")]([SubResource("Resource_t8ro3")])
+correct_coordinate = Vector2i(6, 5)
+spectrogram = SubResource("Resource_hxhcp")
+voice_tone = 0.75

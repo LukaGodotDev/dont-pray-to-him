@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://btb12x6l23i7j"]
+
+[ext_resource type="Texture2D" uid="uid://2q7nw16n7cpy" path="res://Assets/Sprites/boletim.png" id="1_r1d0w"]
+[ext_resource type="Script" path="res://Scenes/bunker/book/player_book.gd" id="2_book"]
+
+[node name="PlayerBook" type="Node3D" unique_id=2028268680]
+script = ExtResource("2_book")
+
+[node name="PlayersHandBook" type="Sprite3D" parent="." unique_id=1820474059]
+transform = Transform3D(1.46, 0, 0, 0, 1.46, 0, 0, 0, 1.46, 0, 1.2969055, 0)
+sorting_offset = 6.5
+texture_filter = 0
+texture = ExtResource("1_r1d0w")
+
+[node name="LeftPage" type="Label3D" parent="." unique_id=709474576]
+transform = Transform3D(0.67, 0, 0, 0, 0.67, 0, 0, 0, 0.67, -0.6033731, 1.4944358, -0.011409044)
+sorting_offset = 7.5
+shaded = true
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(1, 1, 1, 1)
+text = "asdad asdsada dasd adsasd asda dsadasdsadadasdasdadasdadadasdasdas dsa das d dsa dsa dasdasdas dsad sada das dasdsa d sdas das das das dasda sdas das dsdas dasd sadas dsa"
+font_size = 26
+vertical_alignment = 0
+autowrap_mode = 3
+width = 300.0
+
+[node name="RightPage" type="Label3D" parent="." unique_id=2081679262]
+transform = Transform3D(0.67, 0, 0, 0, 0.67, 0, 0, 0, 0.67, 0.58886784, 1.4661651, -0.011409044)
+sorting_offset = 7.5
+shaded = true
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(1, 1, 1, 1)
+text = "asdad asdsada dasd adsasd asda dsadasdsadadasdasdadasdadadasdasdas dsa das d dsa dsa dasdasdas dsad sada das dasdsa d sdas das das das dasda sdas das dsdas dasd sadas dsa"
+font_size = 26
+vertical_alignment = 0
+autowrap_mode = 3
+width = 279.0

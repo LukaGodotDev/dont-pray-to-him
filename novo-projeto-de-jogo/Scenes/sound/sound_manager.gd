@@ -17,6 +17,15 @@ const BANK_PATHS: PackedStringArray = [
 	"res://Assets/Sounds/Master.bank",
 ]
 
+## Sons de interface (pasta hud do SD).
+const EV_HUD_OVER := "event:/hud/buttonOver"         # trocar de opção
+const EV_HUD_CONFIRM := "event:/hud/buttonConfirma"  # confirmar
+const EV_HUD_BACK := "event:/hud/buttonVolta"        # voltar / negar
+const EV_GAME_OVER := "event:/hud/gameOver"
+## Buses do SD, para um menu de volume no futuro.
+const BUS_MUSIC := "bus:/music"
+const BUS_SFX := "bus:/sfx"
+
 static var _instance: SoundManager
 
 var banks: Array = []
@@ -89,6 +98,13 @@ func play_music(event_path: String) -> void:
 	stop_music()
 	music = start_event(event_path)
 	music_path = event_path if music else ""
+
+
+## Volume de um bus inteiro (0 = mudo, 1 = normal). Ex.: set_bus_volume(BUS_SFX, 0.5)
+func set_bus_volume(bus_path: String, volume: float) -> void:
+	var bus = FmodServer.get_bus(bus_path)
+	if bus:
+		bus.set_volume(volume)
 
 
 func stop_music() -> void:

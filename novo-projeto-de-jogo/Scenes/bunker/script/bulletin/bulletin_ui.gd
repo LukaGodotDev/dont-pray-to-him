@@ -11,8 +11,13 @@ extends CanvasLayer
 signal closed
 
 const PAGE_SEPARATOR := "---"
+## Logo da Humanity Saving Corporation (fundo transparente).
+const HSC_LOGO := preload("res://Assets/Sprites/HSC_Logo_sem_fundo.png")
+const STAMP_COLOR := Color(0.7, 0.08, 0.06)
 
 var is_open: bool = false
+## false = aberto pelo Tab (o jogo continua correndo).
+var pauses_game: bool = true
 var pages: PackedStringArray = []
 var page_index: int = 0
 
@@ -30,10 +35,19 @@ func _ready() -> void:
 	ShiftTranslator.left_tapped.connect(_on_left)
 
 
-func open(title: String, text: String) -> void:
+## Boletim aberto pelo Tab (consulta rápida): o tempo e as criaturas continuam.
+func is_pausing() -> bool:
+	return is_open and pauses_game
+
+
+## pause = false no Tab: consulta rápida sem pausar o jogo.
+func open(title: String, text: String, pause: bool = true) -> void:
 	pages = _split_pages(text)
 	if pages.is_empty():
 		return
+	pauses_game = pause
+	# Todo boletim termina com a tabela para traduzir os textos criptografados.
+	pages.append(Cipher.table_page())
 	title_label.text = title
 	page_index = 0
 	is_open = true
@@ -55,8 +69,10 @@ func _on_right() -> void:
 	if not is_open or not visible:
 		return
 	if page_index >= pages.size() - 1:
+		SoundManager.get_instance().play(SoundManager.EV_HUD_CONFIRM)
 		close()
 		return
+	SoundManager.get_instance().play(SoundManager.EV_HUD_OVER)
 	page_index += 1
 	_show_page()
 
@@ -64,6 +80,7 @@ func _on_right() -> void:
 func _on_left() -> void:
 	if not is_open or not visible or page_index == 0:
 		return
+	SoundManager.get_instance().play(SoundManager.EV_HUD_BACK)
 	page_index -= 1
 	_show_page()
 
@@ -72,8 +89,10 @@ func _show_page() -> void:
 	body_label.text = pages[page_index]
 	page_label.text = "%d / %d" % [page_index + 1, pages.size()]
 	var is_last := page_index >= pages.size() - 1
-	var back := "Shift esquerdo: voltar    " if page_index > 0 else ""
-	footer_label.text = back + ("Shift direito: fechar" if is_last else "Shift direito: próxima página")
+	var back := "Left Shift: back    " if page_index > 0 else ""
+	footer_label.text = back + ("Right Shift: close" if is_last else "Right Shift: next page")
+	if not pauses_game:
+		footer_label.text += "    Tab: close"
 
 
 func _split_pages(text: String) -> PackedStringArray:
@@ -105,6 +124,16 @@ func _build_ui() -> void:
 	paper.add_theme_stylebox_override("panel", style)
 	shade.add_child(paper)
 
+	# Cara de arquivo confidencial da Corporação: logo grande e apagada no
+	# fundo da folha (marca d'água), logo pequena no canto e carimbo vermelho.
+	var watermark := TextureRect.new()
+	watermark.texture = HSC_LOGO
+	watermark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	watermark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	watermark.modulate = Color(1, 1, 1, 0.07)
+	watermark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	paper.add_child(watermark)
+
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 18)
 	paper.add_child(column)
@@ -134,3 +163,48 @@ func _build_ui() -> void:
 	page_label.add_theme_font_size_override("font_size", 18)
 	page_label.add_theme_color_override("font_color", Color(0.3, 0.25, 0.2))
 	bottom.add_child(page_label)
+
+	# Logo e carimbo por cima da folha (adicionados depois dela).
+	_build_confidential_marks(shade)
+
+
+## Logo da HSC no canto de cima à esquerda e carimbo "CONFIDENTIAL" torto
+## no canto de cima à direita. Posições relativas ao centro da tela (a folha
+## vai de -380 a 380 na horizontal e de -230 a 230 na vertical).
+func _build_confidential_marks(parent: Control) -> void:
+	var logo := TextureRect.new()
+	logo.texture = HSC_LOGO
+	logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo.modulate = Color(1, 1, 1, 0.85)
+	logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	logo.set_anchors_preset(Control.PRESET_CENTER)
+	logo.offset_left = -368
+	logo.offset_top = -222
+	logo.offset_right = -296
+	logo.offset_bottom = -146
+	parent.add_child(logo)
+
+	var stamp := PanelContainer.new()
+	var stamp_style := StyleBoxFlat.new()
+	stamp_style.bg_color = Color(0, 0, 0, 0)
+	stamp_style.border_color = STAMP_COLOR
+	stamp_style.set_border_width_all(4)
+	stamp_style.set_content_margin_all(6)
+	stamp_style.content_margin_left = 14
+	stamp_style.content_margin_right = 14
+	stamp.add_theme_stylebox_override("panel", stamp_style)
+	stamp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stamp.set_anchors_preset(Control.PRESET_CENTER)
+	stamp.offset_left = 170
+	stamp.offset_top = -222
+	stamp.offset_right = 360
+	stamp.offset_bottom = -176
+	stamp.rotation = deg_to_rad(8.0)
+	stamp.modulate = Color(1, 1, 1, 0.8)
+	var stamp_text := Label.new()
+	stamp_text.text = "CONFIDENTIAL"
+	stamp_text.add_theme_font_size_override("font_size", 26)
+	stamp_text.add_theme_color_override("font_color", STAMP_COLOR)
+	stamp.add_child(stamp_text)
+	parent.add_child(stamp)

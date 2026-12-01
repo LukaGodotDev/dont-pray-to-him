@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_fbd6d"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_5mbys"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_qn3e7"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_qf7tr"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_ttqfy"]
+
+[sub_resource type="Resource" id="Resource_c2b0c"]
+script = ExtResource("1_fbd6d")
+text = "No intel on that. Request the convoy, over."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_on7ad"]
+script = ExtResource("3_qn3e7")
+title = "Kade's code"
+decoded_text = "B8"
+
+[sub_resource type="Resource" id="Resource_alo16"]
+script = ExtResource("1_fbd6d")
+speaker = 1
+text = "Sergeant, what happened to your squad?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_d1jeh"]
+script = ExtResource("1_fbd6d")
+text = "Creatures came in through the vents. We sealed them. We are the only two left."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_jr1hs"]
+script = ExtResource("2_5mbys")
+clue = SubResource("Resource_on7ad")
+question = SubResource("Resource_alo16")
+response = Array[ExtResource("1_fbd6d")]([SubResource("Resource_d1jeh")])
+
+[sub_resource type="Resource" id="Resource_pkheh"]
+script = ExtResource("1_fbd6d")
+text = "Sergeant Kade, squad seven. Two survivors left, one wounded."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_xbv1o"]
+script = ExtResource("1_fbd6d")
+text = "We are holed up in the bunker at the bottom of the map, west side."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_ntf6p"]
+script = ExtResource("1_fbd6d")
+text = "Position in code, standard protocol."
+duration = 3.0
+clue = SubResource("Resource_on7ad")
+
+[sub_resource type="Resource" id="Resource_jiuga"]
+script = ExtResource("5_ttqfy")
+seed = 2.9
+symptom = 1
+
+[resource]
+script = ExtResource("4_qf7tr")
+frequency = 999
+lines = Array[ExtResource("1_fbd6d")]([SubResource("Resource_pkheh"), SubResource("Resource_xbv1o"), SubResource("Resource_ntf6p")])
+inquiries = Array[ExtResource("2_5mbys")]([SubResource("Resource_jr1hs")])
+fallback_response = Array[ExtResource("1_fbd6d")]([SubResource("Resource_c2b0c")])
+correct_coordinate = Vector2i(1, 7)
+spectrogram = SubResource("Resource_jiuga")
+voice_tone = 0.8

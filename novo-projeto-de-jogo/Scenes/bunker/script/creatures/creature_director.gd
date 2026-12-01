@@ -25,7 +25,11 @@ const ROAR_SYNC_MARGIN := 1.0
 
 ## TESTE: true = a primeira criatura vem 1 s depois de fechar o boletim, e as
 ## seguintes 5 s depois da anterior ir embora. DESLIGAR (false) ANTES DO EXPORT.
-const TESTE_CRIATURA_RAPIDA := true
+const TESTE_CRIATURA_RAPIDA := false
+
+## A criatura precisa ter ido embora pelo menos isto (segundos reais) antes da
+## meia-noite. Se não der tempo, ela não vem mais hoje.
+const MIDNIGHT_SAFE_MARGIN := 15.0
 
 ## Segundos de paz no começo do dia antes da primeira criatura.
 @export var first_delay_range := Vector2(30.0, 45.0)
@@ -42,6 +46,7 @@ func _ready() -> void:
 var power: BunkerPower
 var warning_ui: CreatureWarningUI
 var bulletin_ui: BulletinUI
+var day_clock: DayClock
 
 var queue: Array[CreatureData] = []
 var current: CreatureData
@@ -49,10 +54,11 @@ var phase: Phase = Phase.IDLE
 var timer: float = 0.0
 
 
-func setup(bunker_power: BunkerPower, ui: CreatureWarningUI, bulletin: BulletinUI = null) -> void:
+func setup(bunker_power: BunkerPower, ui: CreatureWarningUI, bulletin: BulletinUI = null, clock: DayClock = null) -> void:
 	power = bunker_power
 	warning_ui = ui
 	bulletin_ui = bulletin
+	day_clock = clock
 	DayManager.day_started.connect(_on_day_started)
 	power.lever_toggled.connect(func(_lever: BunkerPower.Lever, _is_on: bool): _on_lever_touched())
 	power.all_switched.connect(func(_is_on: bool): _on_lever_touched())
@@ -75,7 +81,9 @@ func _process(delta: float) -> void:
 	if not DayManager.is_game_running or phase == Phase.IDLE:
 		return
 	# Lendo o boletim: o tempo das criaturas não corre.
-	if bulletin_ui and bulletin_ui.is_open:
+	if bulletin_ui and bulletin_ui.is_pausing():
+		return
+	if day_clock and day_clock.sleeping:
 		return
 
 	timer -= delta
@@ -113,7 +121,33 @@ func _schedule_next(delay_range: Vector2) -> void:
 	print("[TESTE] Próxima criatura em ", snappedf(timer, 0.1), "s")
 
 
+## Tempo total da visita (andar até a porta + ficar na porta + sair).
+func _visit_seconds(data: CreatureData) -> float:
+	return data.get_warning_time() + data.get_lurk_time() + data.leave_tail_seconds
+
+
+## Uma criatura chegando ou na porta?
+func is_busy() -> bool:
+	return phase == Phase.WARNING or phase == Phase.LURKING
+
+
+## Hora de dormir: a criatura atual vai embora e não vem mais ninguém hoje.
+func cancel_for_sleep() -> void:
+	if is_busy() and current:
+		warning_ui.clear()
+		creature_left.emit(current)
+	current = null
+	queue.clear()
+	phase = Phase.IDLE
+
+
 func _start_warning() -> void:
+	# Perto da meia-noite nenhuma criatura aparece (não dá tempo de ir embora).
+	if day_clock and day_clock.get_seconds_left() < _visit_seconds(queue.front()) + MIDNIGHT_SAFE_MARGIN:
+		print("[TESTE] Perto da meia-noite: nenhuma criatura vem mais hoje")
+		queue.clear()
+		phase = Phase.IDLE
+		return
 	current = queue.pop_front()
 	phase = Phase.WARNING
 	timer = current.get_warning_time()

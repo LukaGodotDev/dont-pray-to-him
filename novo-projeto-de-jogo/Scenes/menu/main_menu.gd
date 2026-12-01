@@ -8,7 +8,7 @@ extends Control
 const GAME_SCENE := "res://Scenes/bunker/bunker_room.tscn"
 const EV_MUSIC := "event:/tracks/menu_soundtrack"
 
-var options: PackedStringArray = ["Jogar", "Sair"]
+var options: PackedStringArray = ["Play", "Quit"]
 var selected: int = 0
 var option_labels: Array[Label] = []
 var pulse_tween: Tween
@@ -27,15 +27,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.location == KEY_LOCATION_LEFT:
 		selected = posmod(selected + 1, options.size())
 		_update_selection()
+		SoundManager.get_instance().play(SoundManager.EV_HUD_OVER)
 	elif event.location == KEY_LOCATION_RIGHT:
+		SoundManager.get_instance().play(SoundManager.EV_HUD_CONFIRM)
 		_confirm()
 
 
 func _confirm() -> void:
 	match options[selected]:
-		"Jogar":
+		"Play":
 			get_tree().change_scene_to_file(GAME_SCENE)
-		"Sair":
+		"Quit":
 			get_tree().quit()
 
 
@@ -89,7 +91,7 @@ func _build_ui() -> void:
 		option_labels.append(label)
 
 	var hint := Label.new()
-	hint.text = "Shift esquerdo: trocar    Shift direito: confirmar"
+	hint.text = "Left Shift: switch    Right Shift: confirm"
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_font_size_override("font_size", 18)
 	hint.add_theme_color_override("font_color", Color(0.5, 0.5, 0.5))

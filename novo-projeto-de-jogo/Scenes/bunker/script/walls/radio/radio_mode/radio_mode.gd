@@ -1,7 +1,7 @@
 class_name RadioMode
 extends Node
 
-enum Modes{SELECT, TUNER, SPECTROGRAM}
+enum Modes{SELECT, TUNER, SPECTROGRAM, NOTEBOOK}
 
 signal transition_request(from: RadioMode, to: Modes)
 

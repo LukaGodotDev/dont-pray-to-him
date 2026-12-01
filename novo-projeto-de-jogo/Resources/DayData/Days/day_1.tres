@@ -1,35 +1,46 @@
-[gd_resource type="Resource" script_class="DayData" format=3 uid="uid://c0en2efaxck36"]
+[gd_resource type="Resource" script_class="DayData" format=3]
 
-[ext_resource type="Script" uid="uid://icrw6m0bjab0" path="res://Resources/Dialogues/dialogue_data.gd" id="1_a3t51"]
-[ext_resource type="Script" uid="uid://bw7dhwtd7r3go" path="res://Resources/DayData/day_data.gd" id="2_mvtpl"]
-[ext_resource type="Resource" uid="uid://d4dcvjcpmfop2" path="res://Resources/Dialogues/Datas/teste_socorro.tres" id="2_un5ks"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="1_a3t51"]
+[ext_resource type="Script" path="res://Resources/DayData/day_data.gd" id="2_mvtpl"]
+[ext_resource type="Resource" path="res://Resources/Dialogues/Datas/Main/m1_hale_outpost.tres" id="4_v5cpx"]
+[ext_resource type="Resource" path="res://Resources/Dialogues/Datas/Main/m2_bram_bridge.tres" id="5_0ejln"]
+[ext_resource type="Resource" path="res://Resources/Dialogues/Datas/Side/d1_ruth_lighthouse.tres" id="5_5edk8"]
+[ext_resource type="Resource" path="res://Resources/Dialogues/Datas/Side/d1_tomas_mill.tres" id="6_v5cpx"]
+[ext_resource type="Resource" path="res://Resources/Dialogues/Datas/Side/d1_ada_shelter.tres" id="7_0ejln"]
 [ext_resource type="Script" path="res://Resources/Creatures/creature_data.gd" id="cr_script"]
 [ext_resource type="Resource" path="res://Resources/Creatures/vigia.tres" id="cr_v"]
-[ext_resource type="Resource" path="res://Resources/Creatures/ouvinte.tres" id="cr_o"]
 
 [resource]
 script = ExtResource("2_mvtpl")
-dialogues_day = Array[ExtResource("1_a3t51")]([ExtResource("2_un5ks")])
+dialogues_day = Array[ExtResource("1_a3t51")]([ExtResource("4_v5cpx"), ExtResource("5_0ejln"), ExtResource("5_5edk8"), ExtResource("6_v5cpx"), ExtResource("7_0ejln")])
 creatures = Array[ExtResource("cr_script")]([ExtResource("cr_v")])
-bulletin_title = "BOLETIM DA CORPORAÇÃO · DIA 1"
-bulletin_text = "Agente, este bunker é o seu posto.
-Shift esquerdo e Shift direito giram a sua visão.
-Segure os dois Shifts por 1 segundo para se aproximar de uma parede ou sair dela.
+bulletin_title = "CORPORATION BULLETIN · DAY 1"
+bulletin_text = "Agent, this bunker is your post.
+Left Shift and Right Shift turn your view.
+Hold both Shifts for 1 second to approach a wall or step back from it.
 ---
-RÁDIO: escolha o sintonizador com os dois Shifts.
-Shift esquerdo troca o botão (frequência principal ou decimal), Shift direito gira.
-As frequências vão de 88.0 a 108.9. Ouça os pedidos de socorro e descubra onde estão.
+PRIORITY ORDER: Dr. Elias Varen, a scientist of the Corporation, is lost out there.
+Find out where he is and rescue him before your shift ends, on the third day.
+Our last contact with the northern outpost came from Officer Hale, on frequency 93.3.
+He may know where the doctor went. Start there.
+Every other survivor you save earns the Corporation's trust, and more convoys.
 ---
-MAPA: Shift esquerdo troca a linha, Shift direito troca a coluna, os dois Shifts enviam o comboio.
-Um dia sem nenhum comboio enviado é um dia perdido.
+RADIO: select the tuner with both Shifts.
+Left Shift switches the knob (main or decimal frequency), Right Shift turns it.
+Frequencies go from 88.0 to 108.9. Listen to the calls for help and find out where they are.
+NOTEBOOK: next to the radio. Clues are written there. Open it and press both Shifts to ask the voice on the radio about a clue.
 ---
-CONTROLE: Shift esquerdo escolhe a alavanca, Shift direito puxa. Os dois Shifts apagam luz e som.
-ESPELHO: os dois Shifts para dormir e encerrar o dia.
+MAP: Left Shift changes the row, Right Shift changes the column, both Shifts send a convoy.
+Each send uses one convoy. Good rescues earn convoys back. Start a day with no convoys and you are finished.
 ---
-ALERTA: há relatos de uma criatura atraída pela LUZ.
-Se a luz tremer e uma sombra passar pela porta, apague a luz e espere ela ir embora.
+CONTROL: Left Shift picks a lever, Right Shift pulls it. Both Shifts cut light and sound.
+MIRROR: both Shifts to sleep and end the day. At midnight you will fall asleep anyway.
+Press TAB at any time to read this bulletin again. Time does not stop while you read.
 ---
-REGRAS DE SOBREVIVÊNCIA:
-Com a criatura parada na porta, NÃO toque em nenhuma alavanca. Ela ouve o barulho.
-Desligar tudo de uma vez trava as alavancas por alguns segundos. Use só quando precisar."
+ALERT: there are reports of a creature drawn to LIGHT.
+If the light flickers and a shadow passes the door, turn the light off and wait for it to leave.
+---
+SURVIVAL RULES:
+While the creature stands at the door, DO NOT touch any lever. It hears the noise.
+Shutting everything down at once jams the levers for a few seconds. Use it only when you must."
 metadata/_custom_type_script = "uid://bw7dhwtd7r3go"

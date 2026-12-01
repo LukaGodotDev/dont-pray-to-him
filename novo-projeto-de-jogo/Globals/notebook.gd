@@ -36,7 +36,7 @@ func get_display_text(clue: ClueData) -> String:
 		return clue.decoded_text
 	
 	if clues.has(clue) and not decoded_clues.has(clue):
-		return clue.encrypted_text
+		return clue.get_encrypted()
 	
 	return ""
 	

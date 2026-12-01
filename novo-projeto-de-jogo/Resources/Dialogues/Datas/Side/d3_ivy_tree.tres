@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_1wqgl"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_ybx0o"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_6rtjq"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_syeut"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_bko5x"]
+
+[sub_resource type="Resource" id="Resource_j6dcv"]
+script = ExtResource("1_1wqgl")
+text = "Don't ask questions, friend. Just come."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_q1i1i"]
+script = ExtResource("3_6rtjq")
+title = "Ivy's tree"
+decoded_text = "THE TREE WITH AN EYE"
+is_encrypted = false
+
+[sub_resource type="Resource" id="Resource_7brp2"]
+script = ExtResource("1_1wqgl")
+speaker = 1
+text = "Ivy, are you hurt?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_js2og"]
+script = ExtResource("1_1wqgl")
+text = "Not anymore. Nothing hurts here."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_8s0cu"]
+script = ExtResource("2_ybx0o")
+clue = SubResource("Resource_q1i1i")
+question = SubResource("Resource_7brp2")
+response = Array[ExtResource("1_1wqgl")]([SubResource("Resource_js2og")])
+
+[sub_resource type="Resource" id="Resource_ruybo"]
+script = ExtResource("1_1wqgl")
+text = "Hello, friend. I live by the old tree."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_gmvj1"]
+script = ExtResource("1_1wqgl")
+text = "It has an eye now. It watches over me. It is kind."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_xolro"]
+script = ExtResource("1_1wqgl")
+text = "Come and see it. Everyone should see it."
+duration = 3.0
+clue = SubResource("Resource_q1i1i")
+
+[sub_resource type="Resource" id="Resource_g1rtt"]
+script = ExtResource("5_bko5x")
+seed = 2.2
+symptom = 2
+
+[resource]
+script = ExtResource("4_syeut")
+frequency = 895
+lines = Array[ExtResource("1_1wqgl")]([SubResource("Resource_ruybo"), SubResource("Resource_gmvj1"), SubResource("Resource_xolro")])
+inquiries = Array[ExtResource("2_ybx0o")]([SubResource("Resource_8s0cu")])
+fallback_response = Array[ExtResource("1_1wqgl")]([SubResource("Resource_j6dcv")])
+correct_coordinate = Vector2i(6, 3)
+is_filho = true
+spectrogram = SubResource("Resource_g1rtt")
+voice = 2
+voice_tone = 0.25

@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_3rjde"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_8nkd2"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_7joxb"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_yrrim"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_b3xra"]
+
+[sub_resource type="Resource" id="Resource_rflhl"]
+script = ExtResource("1_3rjde")
+text = "Do not ask. Come."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_t023c"]
+script = ExtResource("3_7joxb")
+title = "Mira's message"
+decoded_text = "THE HOUSE OF PRAYER"
+is_encrypted = false
+
+[sub_resource type="Resource" id="Resource_pqe2o"]
+script = ExtResource("1_3rjde")
+speaker = 1
+text = "Mira, what is the doctor working on?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_5gtye"]
+script = ExtResource("1_3rjde")
+text = "Nothing anymore. He prays now. We all pray."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_o4tb2"]
+script = ExtResource("2_8nkd2")
+clue = SubResource("Resource_t023c")
+question = SubResource("Resource_pqe2o")
+response = Array[ExtResource("1_3rjde")]([SubResource("Resource_5gtye")])
+
+[sub_resource type="Resource" id="Resource_sx3m8"]
+script = ExtResource("1_3rjde")
+text = "Agent? I am Mira, Dr. Varen's assistant. I got lost in the storm."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_sb5m1"]
+script = ExtResource("1_3rjde")
+text = "The doctor is safe. He is waiting for you at the house of prayer."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_i14yc"]
+script = ExtResource("1_3rjde")
+text = "Send everyone there. He will explain everything. He will show you Him."
+duration = 3.0
+clue = SubResource("Resource_t023c")
+
+[sub_resource type="Resource" id="Resource_t5xyx"]
+script = ExtResource("5_b3xra")
+seed = 5.5
+symptom = 2
+
+[resource]
+script = ExtResource("4_yrrim")
+frequency = 1025
+lines = Array[ExtResource("1_3rjde")]([SubResource("Resource_sx3m8"), SubResource("Resource_sb5m1"), SubResource("Resource_i14yc")])
+inquiries = Array[ExtResource("2_8nkd2")]([SubResource("Resource_o4tb2")])
+fallback_response = Array[ExtResource("1_3rjde")]([SubResource("Resource_rflhl")])
+correct_coordinate = Vector2i(3, 3)
+is_filho = true
+spectrogram = SubResource("Resource_t5xyx")
+is_main_quest = true
+moral_weight = 2
+convoy_reward = 0
+voice = 2
+voice_tone = 0.3

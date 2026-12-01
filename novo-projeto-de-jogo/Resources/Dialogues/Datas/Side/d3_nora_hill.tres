@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_capx0"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_f5f64"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_i0li4"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_x55qn"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_yn2l6"]
+
+[sub_resource type="Resource" id="Resource_5og3n"]
+script = ExtResource("1_capx0")
+text = "She is hungry. Why are you still asking?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_vajop"]
+script = ExtResource("3_i0li4")
+title = "Nora's hill"
+decoded_text = "HILL WITH A LONE TREE"
+is_encrypted = false
+
+[sub_resource type="Resource" id="Resource_5eqi2"]
+script = ExtResource("1_capx0")
+speaker = 1
+text = "Nora, how old is your baby?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_lxgbf"]
+script = ExtResource("1_capx0")
+text = "She is... new. She was born last night. From the ground."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_nugho"]
+script = ExtResource("2_f5f64")
+clue = SubResource("Resource_vajop")
+question = SubResource("Resource_5eqi2")
+response = Array[ExtResource("1_capx0")]([SubResource("Resource_lxgbf")])
+
+[sub_resource type="Resource" id="Resource_f7xrn"]
+script = ExtResource("1_capx0")
+text = "My baby... my baby won't stop crying."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_0yabi"]
+script = ExtResource("1_capx0")
+text = "We are under the hill with the lonely tree, far to the west."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_y3xxe"]
+script = ExtResource("1_capx0")
+text = "Come quickly. Bring everyone. She is so hungry."
+duration = 3.0
+clue = SubResource("Resource_vajop")
+
+[sub_resource type="Resource" id="Resource_mbr1d"]
+script = ExtResource("5_yn2l6")
+seed = 9.1
+symptom = 2
+
+[resource]
+script = ExtResource("4_x55qn")
+frequency = 1061
+lines = Array[ExtResource("1_capx0")]([SubResource("Resource_f7xrn"), SubResource("Resource_0yabi"), SubResource("Resource_y3xxe")])
+inquiries = Array[ExtResource("2_f5f64")]([SubResource("Resource_nugho")])
+fallback_response = Array[ExtResource("1_capx0")]([SubResource("Resource_5og3n")])
+correct_coordinate = Vector2i(0, 4)
+is_filho = true
+spectrogram = SubResource("Resource_mbr1d")
+voice = 2
+voice_tone = 0.4

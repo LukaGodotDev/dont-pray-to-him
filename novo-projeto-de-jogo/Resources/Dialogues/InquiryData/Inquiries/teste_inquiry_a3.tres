@@ -6,18 +6,18 @@
 
 [sub_resource type="Resource" id="Resource_yu7wg"]
 script = ExtResource("1_swkpa")
-text = "Não faço ideia"
+text = "No idea."
 metadata/_custom_type_script = "uid://b5aut7mofbbh8"
 
 [sub_resource type="Resource" id="Resource_yrgtg"]
 script = ExtResource("1_swkpa")
 speaker = 1
-text = "Você disse A3?"
+text = "Did you say A3?"
 metadata/_custom_type_script = "uid://b5aut7mofbbh8"
 
 [sub_resource type="Resource" id="Resource_e446j"]
 script = ExtResource("1_swkpa")
-text = "SIM, ISSO"
+text = "YES, THAT ONE"
 metadata/_custom_type_script = "uid://b5aut7mofbbh8"
 
 [resource]

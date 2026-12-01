@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_mp81f"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_tkdra"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_kudy7"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_u34tl"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_4ut0j"]
+
+[sub_resource type="Resource" id="Resource_n7ec5"]
+script = ExtResource("1_mp81f")
+text = "No time for that. Please, agent."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_43pxe"]
+script = ExtResource("3_kudy7")
+title = "Varen's signal"
+decoded_text = "LISTEN TO THE OTHERS"
+is_encrypted = false
+
+[sub_resource type="Resource" id="Resource_j1ek4"]
+script = ExtResource("1_mp81f")
+speaker = 1
+text = "Doctor, how do I know it's really you?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_bb16a"]
+script = ExtResource("1_mp81f")
+text = "The Children can't fake a cough like mine. Look at the spectrogram, agent."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_1prrf"]
+script = ExtResource("2_tkdra")
+clue = SubResource("Resource_43pxe")
+question = SubResource("Resource_j1ek4")
+response = Array[ExtResource("1_mp81f")]([SubResource("Resource_bb16a")])
+
+[sub_resource type="Resource" id="Resource_j6wh5"]
+script = ExtResource("1_mp81f")
+text = "...is this channel clean? This is Doctor Elias Varen."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_o676j"]
+script = ExtResource("1_mp81f")
+text = "I can't tell you where I am. They copy every word. They copy voices."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_skpyd"]
+script = ExtResource("1_mp81f")
+text = "If you listened to the others, you already know where to look."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_fa57w"]
+script = ExtResource("1_mp81f")
+text = "Please, agent. I know what the Children are. Don't let it die with me."
+duration = 3.0
+clue = SubResource("Resource_43pxe")
+
+[sub_resource type="Resource" id="Resource_suvbt"]
+script = ExtResource("5_4ut0j")
+seed = 2.1
+symptom = 1
+
+[resource]
+script = ExtResource("4_u34tl")
+frequency = 1088
+lines = Array[ExtResource("1_mp81f")]([SubResource("Resource_j6wh5"), SubResource("Resource_o676j"), SubResource("Resource_skpyd"), SubResource("Resource_fa57w")])
+inquiries = Array[ExtResource("2_tkdra")]([SubResource("Resource_1prrf")])
+fallback_response = Array[ExtResource("1_mp81f")]([SubResource("Resource_n7ec5")])
+correct_coordinate = Vector2i(1, 2)
+spectrogram = SubResource("Resource_suvbt")
+is_main_quest = true
+is_final_quest = true
+moral_weight = 2
+convoy_reward = 0
+voice_tone = 0.6

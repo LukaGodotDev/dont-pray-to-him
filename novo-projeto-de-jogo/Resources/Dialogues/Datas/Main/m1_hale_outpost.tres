@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_m240u"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_quo8a"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_qwidl"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_beg42"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_ku2gx"]
+
+[sub_resource type="Resource" id="Resource_uhbr4"]
+script = ExtResource("1_m240u")
+text = "I don't know, agent. Get me out and I'll tell you everything I can."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_661bw"]
+script = ExtResource("3_qwidl")
+title = "Hale's report"
+decoded_text = "WEST UNDERGROUND"
+
+[sub_resource type="Resource" id="Resource_kumee"]
+script = ExtResource("1_m240u")
+speaker = 1
+text = "Hale, who is Dr. Varen?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_d5wmt"]
+script = ExtResource("1_m240u")
+text = "The man who knows what the Children are. Without him, we lose this war."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_03b2k"]
+script = ExtResource("2_quo8a")
+clue = SubResource("Resource_661bw")
+question = SubResource("Resource_kumee")
+response = Array[ExtResource("1_m240u")]([SubResource("Resource_d5wmt")])
+
+[sub_resource type="Resource" id="Resource_ga5bb"]
+script = ExtResource("1_m240u")
+text = "Officer Hale, northern outpost. The outpost has fallen."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_k6llc"]
+script = ExtResource("1_m240u")
+text = "I'm hiding in the old bunker in the top-left corner of your map. The very first square."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_lro0i"]
+script = ExtResource("1_m240u")
+text = "Listen. Dr. Varen escaped before the end. He is the one the Corporation wants."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_ya3ad"]
+script = ExtResource("1_m240u")
+text = "He said he would go west and hide underground. I'm sending it in code, they might be listening."
+duration = 3.0
+clue = SubResource("Resource_661bw")
+
+[sub_resource type="Resource" id="Resource_gmq11"]
+script = ExtResource("5_ku2gx")
+seed = 6.0
+
+[resource]
+script = ExtResource("4_beg42")
+frequency = 933
+lines = Array[ExtResource("1_m240u")]([SubResource("Resource_ga5bb"), SubResource("Resource_k6llc"), SubResource("Resource_lro0i"), SubResource("Resource_ya3ad")])
+inquiries = Array[ExtResource("2_quo8a")]([SubResource("Resource_03b2k")])
+fallback_response = Array[ExtResource("1_m240u")]([SubResource("Resource_uhbr4")])
+correct_coordinate = Vector2i(0, 0)
+spectrogram = SubResource("Resource_gmq11")
+is_main_quest = true
+moral_weight = 2
+convoy_reward = 0
+voice_tone = 0.7

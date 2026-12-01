@@ -9,25 +9,25 @@
 
 [sub_resource type="Resource" id="Resource_yu7wg"]
 script = ExtResource("1_1wnvb")
-text = "Não há nada sobre isso para falar"
+text = "There is nothing to say about that."
 metadata/_custom_type_script = "uid://b5aut7mofbbh8"
 
 [sub_resource type="Resource" id="Resource_kre56"]
 script = ExtResource("1_1wnvb")
-text = "AJUDA, POR FAVOR ENVIEM AJUDA"
+text = "HELP, PLEASE SEND HELP"
 duration = 3.0
 metadata/_custom_type_script = "uid://b5aut7mofbbh8"
 
 [sub_resource type="Resource" id="Resource_b1ur8"]
 script = ExtResource("1_1wnvb")
-text = "ESTAMOS NAS COORDENADAS A2 E A3, MEU FILHO PRECISA DE ATENDIMENTO RAPIDO, ELE ESTA NA A3 E EU NA A2, MAS MANDE O COMBOIO PARA A A3 POR FAVOR"
+text = "WE ARE AT A2 AND A3. MY SON NEEDS CARE FAST, HE IS AT A3 AND I AM AT A2. SEND THE CONVOY TO A3, PLEASE"
 duration = 3.0
 clue = ExtResource("3_b1ur8")
 metadata/_custom_type_script = "uid://b5aut7mofbbh8"
 
 [sub_resource type="Resource" id="Resource_engdf"]
 script = ExtResource("1_1wnvb")
-text = "POR TUDO QUE É MAIS SAGRADO, EM NOME DELE, SALVE MEU FILHO"
+text = "BY ALL THAT IS HOLY, IN HIS NAME, SAVE MY SON"
 duration = 3.0
 metadata/_custom_type_script = "uid://b5aut7mofbbh8"
 

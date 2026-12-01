@@ -1,5 +1,106 @@
 [gd_scene format=3 uid="uid://cyxaxp8mmouv5"]
 
 [ext_resource type="PackedScene" uid="uid://cjm3tpog1tc8h" path="res://Assets/3D/mapa.glb" id="1_v0hb8"]
+[ext_resource type="Texture2D" uid="uid://byxckr6jiqanq" path="res://Assets/Sprites/mapa.png" id="2_mcy34"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7iej1"]
+viewport_path = NodePath("LetterViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_mcy34"]
+viewport_path = NodePath("NumberViewport")
+
+[sub_resource type="Gradient" id="Gradient_mcy34"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(0.5254902, 1, 0.21568628, 0.6039216)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_7t6na"]
+gradient = SubResource("Gradient_mcy34")
+width = 47
+height = 47
 
 [node name="MapaScene" unique_id=536202477 instance=ExtResource("1_v0hb8")]
+
+[node name="MapSprite3D" type="Sprite3D" parent="." index="1" unique_id=2012961777]
+transform = Transform3D(-3.3876326e-08, 0, 0.775, 0, 0.775, 0, -0.775, 0, -3.3876326e-08, 5.3510203, 3.64532, 0)
+sorting_offset = 6.0
+shaded = true
+texture = ExtResource("2_mcy34")
+
+[node name="LetterViewport" type="SubViewport" parent="." index="2" unique_id=1756142249]
+transparent_bg = true
+size = Vector2i(457, 128)
+
+[node name="Control" type="Control" parent="LetterViewport" index="0" unique_id=1055411390]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LettersMap" type="RichTextLabel" parent="LetterViewport/Control" index="0" unique_id=1665914220]
+custom_minimum_size = Vector2(256, 128)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+bbcode_enabled = true
+text = "A          B           C         D         E          F         G         H"
+fit_content = true
+vertical_alignment = 1
+
+[node name="NumberViewport" type="SubViewport" parent="." index="3" unique_id=669276189]
+transparent_bg = true
+size = Vector2i(263, 556)
+
+[node name="Control" type="Control" parent="NumberViewport" index="0" unique_id=380105118]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NumberMap" type="RichTextLabel" parent="NumberViewport/Control" index="0" unique_id=371538181]
+custom_minimum_size = Vector2(256, 128)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_constants/line_separation = 2
+bbcode_enabled = true
+text = "1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8"
+fit_content = true
+vertical_alignment = 1
+
+[node name="LettersSprite" type="Sprite3D" parent="." index="4" unique_id=789229960]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 5.3487883, 5.77118, 0.4173112)
+sorting_offset = 6.5
+texture = SubResource("ViewportTexture_7iej1")
+
+[node name="NumberSprites" type="Sprite3D" parent="." index="5" unique_id=572153151]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, 5.3487883, 2.7564373, -0.88552475)
+sorting_offset = 6.5
+texture = SubResource("ViewportTexture_mcy34")
+
+[node name="SelectedSprite3D" type="Sprite3D" parent="." index="6" unique_id=355248385]
+unique_name_in_owner = true
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.4050117, 5.384214, -1.7385567)
+sorting_offset = 8.0
+texture = SubResource("GradientTexture2D_7t6na")

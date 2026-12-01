@@ -33,6 +33,8 @@
 [ext_resource type="Material" uid="uid://bse1nb05j22x6" path="res://Shaders/SpectrogramShaderOldTV/old_tv_shader.tres" id="18_h6sbx"]
 [ext_resource type="PackedScene" uid="uid://br8pl4l6hvov8" path="res://Scenes/end/end_game.tscn" id="19_h6sbx"]
 [ext_resource type="PackedScene" uid="uid://bslt4eskcedtx" path="res://Scenes/bunker/mirror/mirror_scene.tscn" id="23_w52uc"]
+[ext_resource type="PackedScene" uid="uid://b220wf4jh0x5" path="res://Scenes/bunker/hour/hour_scene_ui.tscn" id="34_y3l7o"]
+[ext_resource type="PackedScene" uid="uid://btb12x6l23i7j" path="res://Scenes/bunker/book/player_book.tscn" id="35_mot6b"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_w52uc"]
 size = Vector3(10, 10, 0.557)
@@ -40,6 +42,13 @@ size = Vector3(10, 10, 0.557)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mugx6"]
 transparency = 1
 albedo_color = Color(0.8350241, 0.8350241, 0.8350241, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rsjg2"]
+albedo_color = Color(5.2943824e-07, 0.21798468, 0.22127277, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7t6na"]
+material = SubResource("StandardMaterial3D_rsjg2")
+size = Vector3(0.5090332, 0.14978027, 0.71728516)
 
 [sub_resource type="BoxMesh" id="BoxMesh_5yvm8"]
 size = Vector3(11.37, 8.873, 0.508)
@@ -97,6 +106,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35165834, 0.3260833, 1.298
 [node name="SpectrogramScene" parent="Walls/RadioWall" unique_id=1865631358 instance=ExtResource("4_5yvm8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.058846, 1.53364, 1.2909956)
 
+[node name="Book3D" type="Node3D" parent="Walls/RadioWall" unique_id=1367736759]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls/RadioWall/Book3D" unique_id=409670461]
+transform = Transform3D(0.87870216, 0, -0.47737062, 0, 1, 0, 0.47737062, 0, 0.87870216, 1.2253418, -0.043991208, 1.4217014)
+mesh = SubResource("BoxMesh_7t6na")
+
 [node name="MirrorWall" type="MeshInstance3D" parent="Walls" unique_id=809053194]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4902046, 7.6032186)
 mesh = SubResource("BoxMesh_5yvm8")
@@ -127,7 +142,7 @@ transform = Transform3D(0.5121646, 0, 0.8588874, 0, 1, 0, -0.8588874, 0, 0.51216
 metadata/_edit_lock_ = true
 
 [node name="MapWall" type="MeshInstance3D" parent="Walls" unique_id=1205950880]
-transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 5.9682465, 2.12984, -0.010272741)
+transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 5.9682465, 1.488492, -0.010272741)
 mesh = SubResource("BoxMesh_7iej1")
 surface_material_override/0 = SubResource("StandardMaterial3D_7t6na")
 
@@ -135,7 +150,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_7t6na")
 transform = Transform3D(1, 0, 0, 0, 1, -8.351872e-23, 0, -8.351872e-23, 1, 0, 0, 0)
 
 [node name="MapaScene" parent="Walls/MapWall" unique_id=536202477 instance=ExtResource("12_jn0yo")]
-transform = Transform3D(3.5527137e-15, 4.371136e-08, 1, 1, -4.3711385e-08, 0, 4.371139e-08, 1, -4.371139e-08, -0.40441677, -6.2828918, -4.3919926)
+transform = Transform3D(3.5527137e-15, 4.371139e-08, -1, 1, -4.371139e-08, 0, -4.371139e-08, -1, -4.371139e-08, -0.40441677, -6.2828918, 2.3454018)
 
 [node name="SecurityWall" type="MeshInstance3D" parent="Walls" unique_id=1991798476]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0366654, 2.495545, -0.010273218)
@@ -282,3 +297,10 @@ stretch_mode = 3
 [node name="EndGameLayer" type="CanvasLayer" parent="." unique_id=522028907]
 
 [node name="EndGame" parent="EndGameLayer" unique_id=300667973 instance=ExtResource("19_h6sbx")]
+
+[node name="ClockCanvas" type="CanvasLayer" parent="." unique_id=1327875727]
+
+[node name="HourSceneUI" parent="ClockCanvas" unique_id=280060189 instance=ExtResource("34_y3l7o")]
+
+[node name="PlayerBook" parent="." unique_id=2028268680 instance=ExtResource("35_mot6b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0484328, -1.2495514)

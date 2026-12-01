@@ -26,14 +26,54 @@ var decimal_bt_tween: Tween
 var main_offset: Vector3
 var decimal_offset: Vector3
 
+## Número da frequência na telinha do rádio (por cima do shader de TV antiga).
+const DISPLAY_FONT := preload("res://Assets/Fonts/clock_font/DIGITALDREAM.ttf")
+const DISPLAY_COLOR := Color(0.55, 1.0, 0.6)
+const DISPLAY_FONT_SIZE := 20
+
+var frequency_label: Label
+
+
 func _ready() -> void:
 	main_offset = main_needle.position - main_start.position
 	decimal_offset = decimal_needle.position - decimal_start.position
-	
+	_build_frequency_display()
+
 	#await get_tree().create_timer(2).timeout
 	#rotate_button(main_button_radio, main_bt_tween, 1)
 
+
+## Label dentro do mesmo SubViewport do shader: aparece na tela 3D do rádio.
+func _build_frequency_display() -> void:
+	var screen := spectrogram_shader_overlay.get_parent() as SubViewport
+	frequency_label = Label.new()
+	frequency_label.add_theme_font_override("font", DISPLAY_FONT)
+	frequency_label.add_theme_font_size_override("font_size", DISPLAY_FONT_SIZE)
+	frequency_label.add_theme_color_override("font_color", DISPLAY_COLOR)
+	frequency_label.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.8))
+	frequency_label.add_theme_constant_override("shadow_offset_x", 1)
+	frequency_label.add_theme_constant_override("shadow_offset_y", 1)
+	frequency_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	frequency_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	frequency_label.position = Vector2.ZERO
+	frequency_label.size = Vector2(screen.size)
+	screen.add_child(frequency_label)
+	show_frequency(MIN_MAIN, 0)
+
+
+func show_frequency(main_value: int, decimal_value: int) -> void:
+	if frequency_label:
+		frequency_label.text = "%d.%d" % [main_value, decimal_value]
+
+
+## Regra 6: sem som o rádio está desligado, então a tela não mostra o número.
+func set_display_on(on: bool) -> void:
+	if frequency_label:
+		frequency_label.visible = on
+
+
 func set_frequency(main_value: int, decimal_value: int) -> void:
+	show_frequency(main_value, decimal_value)
 	var main_ratio: float = inverse_lerp(MIN_MAIN, MAX_MAIN, main_value)
 	var decimal_ratio: float = decimal_value / 9.0
 	main_tween = move_needle(main_needle, main_start, main_end, main_ratio, main_offset, main_tween)

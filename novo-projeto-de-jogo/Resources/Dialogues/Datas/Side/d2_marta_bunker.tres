@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_oncc8"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_55adm"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_66exb"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_mltgd"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_aywui"]
+
+[sub_resource type="Resource" id="Resource_s1opp"]
+script = ExtResource("1_oncc8")
+text = "Negative, I have no information on that. Please send the convoy."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_y2rnu"]
+script = ExtResource("3_66exb")
+title = "Marta's code"
+decoded_text = "H2"
+
+[sub_resource type="Resource" id="Resource_u0u70"]
+script = ExtResource("1_oncc8")
+speaker = 1
+text = "Marta, is anyone sick?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_nvt2g"]
+script = ExtResource("1_oncc8")
+text = "Just a cough from the bad air. No fever, no bleeding. We are clean."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_2mhb7"]
+script = ExtResource("2_55adm")
+clue = SubResource("Resource_y2rnu")
+question = SubResource("Resource_u0u70")
+response = Array[ExtResource("1_oncc8")]([SubResource("Resource_nvt2g")])
+
+[sub_resource type="Resource" id="Resource_pt578"]
+script = ExtResource("1_oncc8")
+text = "Marta, radio operator, unit four. Our shelter is sealed, but the air filter is failing."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_jeinu"]
+script = ExtResource("1_oncc8")
+text = "We are in the bunker on the east edge of the map, near the top."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_nagh4"]
+script = ExtResource("1_oncc8")
+text = "Coordinates follow in code. Standard protocol."
+duration = 3.0
+clue = SubResource("Resource_y2rnu")
+
+[sub_resource type="Resource" id="Resource_bjy3d"]
+script = ExtResource("5_aywui")
+seed = 1.4
+symptom = 1
+
+[resource]
+script = ExtResource("4_mltgd")
+frequency = 984
+lines = Array[ExtResource("1_oncc8")]([SubResource("Resource_pt578"), SubResource("Resource_jeinu"), SubResource("Resource_nagh4")])
+inquiries = Array[ExtResource("2_55adm")]([SubResource("Resource_2mhb7")])
+fallback_response = Array[ExtResource("1_oncc8")]([SubResource("Resource_s1opp")])
+correct_coordinate = Vector2i(7, 1)
+spectrogram = SubResource("Resource_bjy3d")
+voice = 2

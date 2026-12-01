@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_x0bb8"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_ywsh8"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_h1nms"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_8wg3p"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_ur6kd"]
+
+[sub_resource type="Resource" id="Resource_50tfs"]
+script = ExtResource("1_x0bb8")
+text = "Negative, I only saw the light. Get me off this tower, over."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_d33ul"]
+script = ExtResource("3_h1nms")
+title = "Wren's light"
+decoded_text = "VAREN"
+
+[sub_resource type="Resource" id="Resource_kjyni"]
+script = ExtResource("1_x0bb8")
+speaker = 1
+text = "Wren, are you sure it was a bunker?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_ede0h"]
+script = ExtResource("1_x0bb8")
+text = "Yes. The only bunker on that row. The light came from a slit close to the ground."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_ghf73"]
+script = ExtResource("2_ywsh8")
+clue = SubResource("Resource_d33ul")
+question = SubResource("Resource_kjyni")
+response = Array[ExtResource("1_x0bb8")]([SubResource("Resource_ede0h")])
+
+[sub_resource type="Resource" id="Resource_ymwo3"]
+script = ExtResource("1_x0bb8")
+text = "Corporal Wren, south watch. I'm on the radio tower at the bottom of the map."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_bert4"]
+script = ExtResource("1_x0bb8")
+text = "Last night I saw a light blinking from inside a bunker, far to the west."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_1g1kq"]
+script = ExtResource("1_x0bb8")
+text = "Short, long... it spelled a name. I wrote it down for you."
+duration = 3.0
+clue = SubResource("Resource_d33ul")
+
+[sub_resource type="Resource" id="Resource_rrfv6"]
+script = ExtResource("5_ur6kd")
+seed = 8.9
+
+[resource]
+script = ExtResource("4_8wg3p")
+frequency = 1059
+lines = Array[ExtResource("1_x0bb8")]([SubResource("Resource_ymwo3"), SubResource("Resource_bert4"), SubResource("Resource_1g1kq")])
+inquiries = Array[ExtResource("2_ywsh8")]([SubResource("Resource_ghf73")])
+fallback_response = Array[ExtResource("1_x0bb8")]([SubResource("Resource_50tfs")])
+correct_coordinate = Vector2i(4, 7)
+spectrogram = SubResource("Resource_rrfv6")
+is_main_quest = true
+moral_weight = 2
+convoy_reward = 0
+voice = 2
+voice_tone = 0.55

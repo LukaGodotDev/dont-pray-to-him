@@ -5,16 +5,16 @@
 [resource]
 script = ExtResource("1_cd")
 attracted_by = 2
-creature_name = "O Insone"
+creature_name = "The Sleepless"
 sound_event = "event:/exterior/monstro3"
 is_major = true
-warning_text = "*O chão treme. A luz falha e o rádio grita. Algo enorme vem devagar.*"
+warning_text = "*The floor shakes. The light fails and the radio screams. Something huge is coming, slowly.*"
 roar_start_seconds = 19.0
 leave_at_seconds = 33.0
 warning_time = 15.0
-lurk_text = "*Ele está na porta. Vê a luz. Ouve o som. Não se mexa.*"
+lurk_text = "*It is at the door. It sees the light. It hears the sound. Don't move.*"
 lurk_time = 10.0
 lurk_time_max = 14.0
-leave_text = "*O rugido vai sumindo ao longe.*"
-death_text = "O Insone viu e ouviu o seu bunker."
-noticed_text = "O Insone ouviu a alavanca."
+leave_text = "*The roar fades into the distance.*"
+death_text = "The Sleepless saw and heard your bunker."
+noticed_text = "The Sleepless heard the lever."

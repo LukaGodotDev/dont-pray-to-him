@@ -9,7 +9,7 @@ var fade_tween: Tween
 
 
 func _ready() -> void:
-	layer = 5
+	layer = 11  # acima do boletim (10): o aviso de criatura aparece mesmo com o boletim do Tab aberto
 	label = Label.new()
 	label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	label.offset_top = 40

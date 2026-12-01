@@ -114,12 +114,16 @@ func setup(bunker_room: BunkerRoom) -> void:
 	add_child(radio_voice)
 	room.dialogue_player.line_started.connect(_on_line_started)
 	room.dialogue_player.dialogue_finished.connect(radio_voice.stop)
+	room.dialogue_player.dialogue_finished.connect(_on_dialogue_finished)
 	room.map_state.cursor_moved.connect(_on_map_used)
 	room.map_state.convoy_confirmed.connect(_on_map_used)
+	# Depois de um resgate a conversa para de atrair (o envio acontece logo após o sinal).
+	room.map_state.convoy_confirmed.connect(refresh_radio_hint, CONNECT_DEFERRED)
 	room.creature_director.creature_warned.connect(_on_creature_warned)
 	room.creature_director.creature_lurking.connect(_on_creature_lurking)
 	room.creature_director.creature_left.connect(_on_creature_left)
 	room.creature_director.player_killed.connect(func(_data: CreatureData): _stop_monster())
+	DayManager.day_started.connect(_on_day_started)
 	DayManager.player_died.connect(func(_text: String): _stop_loops())
 	DayManager.game_over.connect(func(_moral: int): _stop_loops())
 	DayManager.game_ended.connect(func(_moral: int): _stop_loops())
@@ -148,37 +152,42 @@ func _on_all_switched(is_on: bool) -> void:
 
 ## Regra 6 do GDD: som desligado = rádio e gerador calados.
 ## Os sons de fora (criaturas) continuam: eles não vêm do equipamento.
+## PAUSA em vez de parar (pedido do SD): parar e criar o gerador de novo
+## deixava ele mudo quando a força voltava.
 func _on_power_changed(_light_on: bool, sound_on: bool) -> void:
-	if sound_on:
-		if generator_loop == null:
-			generator_loop = sound.start_event(EV_GENERATOR, generator_spot)
-		if radio_loop == null:
-			radio_loop = sound.start_event(EV_RADIO, room.radio_3d)
-			_on_frequency_changed(room.tuner.main_value, room.tuner.decimal_value)
-		_apply_volumes()
-	else:
-		sound.stop_event(generator_loop)
-		generator_loop = null
-		sound.stop_event(radio_loop)
-		radio_loop = null
+	if generator_loop == null:
+		generator_loop = sound.start_event(EV_GENERATOR, generator_spot)
+	if radio_loop == null:
+		radio_loop = sound.start_event(EV_RADIO, room.radio_3d)
+		_on_frequency_changed(room.tuner.main_value, room.tuner.decimal_value)
+	for loop in [generator_loop, radio_loop]:
+		if loop and loop.is_valid():
+			loop.set_paused(not sound_on)
+	_apply_volumes()
 
 
 func _on_frequency_changed(main_value: int, decimal_value: int) -> void:
+	closeness = get_closeness(main_value, decimal_value)
+	# Na frequência exata de QUALQUER conversa (mesmo já ouvida) o chiado some
+	# e o diálogo toca limpo.
+	var tuned := main_value * 10 + decimal_value
+	radio_exact = false
+	for data in DayManager.get_today_dialogues():
+		if data.frequency == tuned:
+			radio_exact = true
 	if radio_loop and radio_loop.is_valid():
-		var closeness := get_closeness(main_value, decimal_value)
-		radio_loop.set_parameter_by_name("freqA", closeness.x)
-		radio_loop.set_parameter_by_name("freqB", closeness.y)
-		# Na frequência exata a interferência some de vez e o diálogo toca limpo.
-		# (Os parâmetros já baixam o chiado no FMOD; isto garante o silêncio no fim.)
-		radio_exact = closeness.is_equal_approx(Vector2.ONE)
-		_apply_volumes()
+		# Parâmetros do SD: freqA = perto no geral, freqB = afinando o decimal.
+		radio_loop.set_parameter_by_name("freqA", closeness)
+		radio_loop.set_parameter_by_name("freqB", maxf((closeness - 0.5) * 2.0, 0.0))
+	_apply_volumes()
 
 
 ## Volume de cada som contínuo, juntando: frequência exata (rádio mudo) e
 ## criatura por perto (tudo abaixa).
 func _apply_volumes() -> void:
 	if radio_loop and radio_loop.is_valid():
-		var radio := 0.0 if radio_exact else RADIO_VOLUME
+		# Chegando perto de uma conversa o chiado abaixa (abre espaço para a voz).
+		var radio := 0.0 if radio_exact else RADIO_VOLUME * lerpf(1.0, STATIC_MIN, closeness)
 		if radio_glitch_left > 0.0:
 			radio = RADIO_VOLUME  # o rádio é o aviso: não abaixa
 		elif is_ducked:
@@ -195,29 +204,89 @@ func _set_ducked(value: bool) -> void:
 	_apply_volumes()
 
 
-## Quão perto a sintonia está da conversa mais próxima do dia (1 = em cima).
-## x (freqA): perto na parte principal; zera a MAIN_RANGE MHz de distância.
-## y (freqB): perto no decimal; só conta quando a parte principal já bate.
-const MAIN_RANGE := 4.0
+## ---- Pista sonora do sintonizador -----------------------------------------
+## Quão perto a sintonia está de uma conversa que AINDA IMPORTA (0 a 1).
+## Conversa já ouvida até o fim ou já resgatada não atrai mais.
+##   - Mesma frequência principal (ex.: 97.x para 97.1): 0.5 a 1, o decimal afina.
+##   - Principal vizinha (1 MHz ao lado): ADJACENT_CLOSENESS, um sussurro.
+##   - Mais longe: 0. Só chiado cheio, sem voz.
+## Guarda em near_station a conversa encontrada (para a voz fantasma).
+const ADJACENT_CLOSENESS := 0.25
+## O chiado abaixa até esta fração quando a sintonia está quase exata.
+const STATIC_MIN := 0.3
+## Voz fantasma (fragmentos da voz do NPC no meio do chiado):
+## volume e segundos entre fragmentos, de "longe" (x) a "quase lá" (y).
+const GHOST_VOLUME_RANGE := Vector2(0.15, 0.6)
+const GHOST_INTERVAL_RANGE := Vector2(1.3, 0.15)
 
-func get_closeness(main_value: int, decimal_value: int) -> Vector2:
-	var tuned := main_value * 10 + decimal_value
-	var best := Vector2.ZERO
-	var best_distance := INF
+var closeness: float = 0.0
+var near_station: DialogueData
+## Conversas ouvidas até o fim hoje (param de atrair).
+var heard_today: Array[DialogueData] = []
+var ghost_timer: float = 0.0
+
+
+func get_closeness(main_value: int, decimal_value: int) -> float:
+	var best := 0.0
+	near_station = null
 	for data in DayManager.get_today_dialogues():
-		var distance := absf(tuned - data.frequency)
-		if distance >= best_distance:
+		if not is_station_pending(data):
 			continue
-		best_distance = distance
-		var station_main := data.frequency / 10
-		var station_decimal := data.frequency % 10
-		var main_gap := absf(main_value - station_main)
-		var a := clampf(1.0 - main_gap / MAIN_RANGE, 0.0, 1.0)
-		var b := 0.0
-		if main_gap == 0.0:
-			b = clampf(1.0 - absf(decimal_value - station_decimal) / 9.0, 0.0, 1.0)
-		best = Vector2(a, b)
+		var main_gap := absi(main_value - data.frequency / 10)
+		var value := 0.0
+		if main_gap == 0:
+			value = 0.5 + 0.5 * (1.0 - absi(decimal_value - data.frequency % 10) / 9.0)
+		elif main_gap == 1:
+			value = ADJACENT_CLOSENESS
+		if value > best:
+			best = value
+			near_station = data
 	return best
+
+
+## A conversa ainda atrai? (não ouvida até o fim e não resgatada hoje)
+func is_station_pending(data: DialogueData) -> bool:
+	return data != null and not heard_today.has(data) and not DayManager.sent_today.has(data)
+
+
+## Recalcula a pista com a sintonia atual (algo mudou: ouviu, resgatou, novo dia).
+func refresh_radio_hint() -> void:
+	if room:
+		_on_frequency_changed(room.tuner.main_value, room.tuner.decimal_value)
+
+
+func _on_dialogue_finished() -> void:
+	var data: DialogueData = room.dialogue_player.current_dialogue_data
+	if data and not heard_today.has(data):
+		heard_today.append(data)
+		print("[TESTE] Rádio: conversa ", data.frequency, " ouvida até o fim, não atrai mais")
+	refresh_radio_hint()
+
+
+## Fragmentos da voz do NPC no meio do chiado: quanto mais perto, mais altos e
+## mais frequentes. Some na frequência exata (aí a conversa toca de verdade).
+func _update_ghost_voice(delta: float) -> void:
+	if near_station == null or closeness <= 0.0 or radio_exact:
+		return
+	if not is_station_pending(near_station) or radio_glitch_left > 0.0:
+		return
+	if not room.power.sound_on or room.dialogue_player.is_playing:
+		return
+	ghost_timer -= delta
+	if ghost_timer > 0.0:
+		return
+	# Irregular de propósito: parece voz cortada pela estática.
+	ghost_timer = lerpf(GHOST_INTERVAL_RANGE.x, GHOST_INTERVAL_RANGE.y, closeness) * randf_range(0.6, 1.4)
+	var events: Array = RadioVoice.VOICE_EVENTS.get(near_station.voice, [])
+	if events.is_empty():
+		return
+	var ghost := sound.start_event(events.pick_random())
+	if ghost == null:
+		return
+	ghost.set_volume(lerpf(GHOST_VOLUME_RANGE.x, GHOST_VOLUME_RANGE.y, closeness) * _voice_volume())
+	ghost.set_parameter_by_name(RadioVoice.TONE_PARAM[near_station.voice], near_station.voice_tone)
+	ghost.set_pitch(randf_range(0.9, 1.1))
+	ghost.release()
 
 
 ## Clique do botão do rádio. Separado do _on_frequency_changed porque aquele
@@ -285,6 +354,7 @@ func _on_creature_left(_data: CreatureData) -> void:
 
 func _process(delta: float) -> void:
 	_update_radio_glitch(delta)
+	_update_ghost_voice(delta)
 	# Fase silenciosa do aviso: os passos só começam depois.
 	if monster_start_delay > 0.0:
 		monster_start_delay -= delta
@@ -361,7 +431,15 @@ func _stop_monster() -> void:
 func _on_line_started(line: DialogueLines, duration: float) -> void:
 	var data: DialogueData = room.dialogue_player.current_dialogue_data
 	var voice := data.get_voice_for(line) if data else DialogueLines.Voice.NONE
-	radio_voice.speak(line.text, duration, voice)
+	var tone := data.voice_tone if data else 0.5
+	radio_voice.speak(line.text, duration, voice, tone)
+
+
+## Som de abertura de cada dia (event:/hud/dia1, dia2, dia3).
+func _on_day_started(day: int) -> void:
+	sound.play("event:/hud/dia%d" % day)
+	heard_today.clear()
+	refresh_radio_hint()
 
 
 ## Regra 6 do GDD: sem som não dá para ouvir o rádio, nem a voz.

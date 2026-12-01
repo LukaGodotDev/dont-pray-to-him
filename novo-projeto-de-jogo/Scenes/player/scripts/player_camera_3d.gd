@@ -102,13 +102,13 @@ func zoom_out() -> void:
 func get_target_x_or_z(current_wall: BunkerState.States) -> Vector3:
 	match current_wall:
 		BunkerState.States.RADIO:
-			return Vector3(home_position.x,home_position.y, home_position.z - 0.4)
+			return Vector3(home_position.x,home_position.y, home_position.z - 2.5)
 		BunkerState.States.MAP:
-			return Vector3(home_position.x + 0.4, home_position.y, home_position.z)
+			return Vector3(home_position.x + 1.5, home_position.y, home_position.z)
 		BunkerState.States.SECURITY:
-			return Vector3(home_position.x - 0.4, home_position.y, home_position.z)
+			return Vector3(home_position.x - 2.5, home_position.y, home_position.z)
 		BunkerState.States.MIRROR:
-			return Vector3(home_position.x, home_position.y, home_position.z + 0.4)
+			return Vector3(home_position.x, home_position.y, home_position.z + 2.0)
 	
 	return home_position
 	

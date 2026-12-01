@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_cagt3"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_nrtwf"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_qisn6"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_50b1v"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_6kqon"]
+
+[sub_resource type="Resource" id="Resource_t551b"]
+script = ExtResource("1_cagt3")
+text = "I d-don't know! Just get me down from here!"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_onqnt"]
+script = ExtResource("3_qisn6")
+title = "Leon's view"
+decoded_text = "SAME ROW AS THE MILL"
+is_encrypted = false
+
+[sub_resource type="Resource" id="Resource_mp27x"]
+script = ExtResource("1_cagt3")
+speaker = 1
+text = "Leon, which side of the map are you on?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_lyp37"]
+script = ExtResource("1_cagt3")
+text = "The w-west side. The mill is far to my right."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_0jngy"]
+script = ExtResource("2_nrtwf")
+clue = SubResource("Resource_onqnt")
+question = SubResource("Resource_mp27x")
+response = Array[ExtResource("1_cagt3")]([SubResource("Resource_lyp37")])
+
+[sub_resource type="Resource" id="Resource_akpry"]
+script = ExtResource("1_cagt3")
+text = "I-I climbed the radio tower... th-the ladder broke behind me."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_1h0xn"]
+script = ExtResource("1_cagt3")
+text = "From up here I can s-see the windmill. Same row as me, far to the east."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_k5nia"]
+script = ExtResource("1_cagt3")
+text = "Pl-please, I can't hold on much longer."
+duration = 3.0
+clue = SubResource("Resource_onqnt")
+
+[sub_resource type="Resource" id="Resource_r0b6g"]
+script = ExtResource("5_6kqon")
+seed = 7.6
+symptom = 3
+
+[resource]
+script = ExtResource("4_50b1v")
+frequency = 1046
+lines = Array[ExtResource("1_cagt3")]([SubResource("Resource_akpry"), SubResource("Resource_1h0xn"), SubResource("Resource_k5nia")])
+inquiries = Array[ExtResource("2_nrtwf")]([SubResource("Resource_0jngy")])
+fallback_response = Array[ExtResource("1_cagt3")]([SubResource("Resource_t551b")])
+correct_coordinate = Vector2i(1, 5)
+spectrogram = SubResource("Resource_r0b6g")
+voice_tone = 0.35

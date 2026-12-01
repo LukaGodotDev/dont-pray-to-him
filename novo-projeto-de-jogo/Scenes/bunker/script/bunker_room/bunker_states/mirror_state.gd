@@ -7,4 +7,4 @@ func on_both_held() -> void:
 
 func on_both_tapped() -> void:
 	print("[TESTE] Espelho: deitou na cama")
-	DayManager.next_day()
+	bunker_room.go_to_sleep()

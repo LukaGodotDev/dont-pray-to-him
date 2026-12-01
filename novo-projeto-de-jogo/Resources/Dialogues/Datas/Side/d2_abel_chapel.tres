@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_lines.gd" id="1_jj6sw"]
+[ext_resource type="Script" path="res://Resources/Dialogues/InquiryData/inquiry_data.gd" id="2_3pu4m"]
+[ext_resource type="Script" path="res://Resources/Dialogues/Clue_Data/clue_data.gd" id="3_klv6u"]
+[ext_resource type="Script" path="res://Resources/Dialogues/dialogue_data.gd" id="4_6v6kj"]
+[ext_resource type="Script" path="res://Resources/Spectrogram/spectrogram.gd" id="5_k3pr0"]
+
+[sub_resource type="Resource" id="Resource_oe0vb"]
+script = ExtResource("1_jj6sw")
+text = "That does not matter, child. Come to us."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_rinch"]
+script = ExtResource("3_klv6u")
+title = "The chapel"
+decoded_text = "THE HOUSE OF PRAYER"
+is_encrypted = false
+
+[sub_resource type="Resource" id="Resource_ayxru"]
+script = ExtResource("1_jj6sw")
+speaker = 1
+text = "Who is with you, Pastor?"
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_ofo3v"]
+script = ExtResource("1_jj6sw")
+text = "Everyone who listened. Soon, everyone."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_6vgtd"]
+script = ExtResource("2_3pu4m")
+clue = SubResource("Resource_rinch")
+question = SubResource("Resource_ayxru")
+response = Array[ExtResource("1_jj6sw")]([SubResource("Resource_ofo3v")])
+
+[sub_resource type="Resource" id="Resource_bli0g"]
+script = ExtResource("1_jj6sw")
+text = "Brothers and sisters... come to the chapel."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_s30n8"]
+script = ExtResource("1_jj6sw")
+text = "We are many here, gathered in prayer. We are not hungry anymore."
+duration = 3.0
+
+[sub_resource type="Resource" id="Resource_hbo3s"]
+script = ExtResource("1_jj6sw")
+text = "Send your people to the house of prayer. Pray with us. Pray to Him."
+duration = 3.0
+clue = SubResource("Resource_rinch")
+
+[sub_resource type="Resource" id="Resource_0l3lc"]
+script = ExtResource("5_k3pr0")
+seed = 5.5
+symptom = 2
+
+[resource]
+script = ExtResource("4_6v6kj")
+frequency = 928
+lines = Array[ExtResource("1_jj6sw")]([SubResource("Resource_bli0g"), SubResource("Resource_s30n8"), SubResource("Resource_hbo3s")])
+inquiries = Array[ExtResource("2_3pu4m")]([SubResource("Resource_6vgtd")])
+fallback_response = Array[ExtResource("1_jj6sw")]([SubResource("Resource_oe0vb")])
+correct_coordinate = Vector2i(5, 6)
+is_filho = true
+spectrogram = SubResource("Resource_0l3lc")
+voice_tone = 0.9
